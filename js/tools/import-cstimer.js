@@ -1,7 +1,7 @@
 
 import { supabase } from '../supabase.js';
 
-const FILE_PATH = '/data/cstimer_20261220_124924.txt';
+const FILE_PATH = `${import.meta.env.BASE_URL}data/cstimer_20261220_124924.txt`;
 
 const SESSION_CONFIG = {
     session1: { name: '2x2', event_code: '222' },
