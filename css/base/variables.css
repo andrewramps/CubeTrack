@@ -1,0 +1,35 @@
+/* ==========================================
+   CUBETRACK DESIGN SYSTEM
+========================================== */
+
+:root {
+    --background: #0d0f17;
+    --surface: #151824;
+    --surface-raised: #1b1f2e;
+    --surface-hover: #23283a;
+
+    --border: #292e42;
+    --border-light: #363c53;
+
+    --primary: #9278ff;
+    --primary-hover: #a692ff;
+    --primary-soft: rgba(146, 120, 255, 0.13);
+
+    --text: #f4f3fa;
+    --text-secondary: #a2a7bc;
+    --text-muted: #747b94;
+
+    --success: #42cba1;
+    --warning: #f5b95c;
+    --danger: #f16f91;
+
+    --radius: 14px;
+    --radius-small: 9px;
+
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+
+    --timer-background: #0c0d16;
+    --timer-panel: #171827;
+    --timer-purple: #9875ff;
+}
+

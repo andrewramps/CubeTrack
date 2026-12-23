@@ -1,0 +1,1312 @@
+
+/* ==========================================
+   CUBETRACK — MY CUBES
+   Product Catalogue Design
+========================================== */
+
+/* ==========================================
+   PAGE CONTAINER
+========================================== */
+
+.cubes-page {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 30px 32px 45px;
+    color: var(--text);
+    animation: cubesFadeIn 0.25s ease;
+}
+
+@keyframes cubesFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.cubes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.cubes-header h2 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    margin-bottom: 4px;
+}
+
+.cubes-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 19px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    background: var(--primary);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 650;
+
+    box-shadow: 0 5px 18px rgba(146, 120, 255, 0.2);
+}
+
+.primary-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(146, 120, 255, 0.28);
+}
+
+.primary-button:active {
+    transform: translateY(0);
+}
+
+/* ==========================================
+   COLLECTION STATISTICS
+========================================== */
+
+.cubes-overview {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.cube-stat-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 112px;
+    padding: 23px 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    background:
+        linear-gradient(
+            125deg,
+            rgba(146, 120, 255, 0.09),
+            transparent 65%
+        ),
+        var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.cube-stat-card:hover {
+    border-color: rgba(146, 120, 255, 0.45);
+    transform: translateY(-2px);
+}
+
+.cube-stat-card span {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.cube-stat-card strong {
+    color: var(--text);
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+/* ==========================================
+   COLLECTION SECTION
+========================================== */
+
+.cubes-collection {
+    width: 100%;
+}
+
+.cubes-collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 19px;
+}
+
+.cubes-collection-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.cubes-collection-header p {
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   SEARCH AND FILTERS
+========================================== */
+
+.cubes-filters {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.5fr) minmax(140px, 1fr) minmax(140px, 1fr);
+    gap: 10px;
+    width: min(760px, 70%);
+}
+
+.cubes-filters input,
+.cubes-filters select {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 13px;
+
+    background: var(--surface-raised);
+    border: 1px solid var(--border-light);
+    border-radius: 9px;
+
+    color: var(--text);
+    font-size: 13px;
+
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.cubes-filters input::placeholder {
+    color: var(--text-muted);
+}
+
+.cubes-filters input:focus,
+.cubes-filters select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.cubes-filters select {
+    cursor: pointer;
+}
+
+.cubes-filters select option {
+    background: var(--surface-raised);
+    color: var(--text);
+}
+
+/* ==========================================
+   CUBE GRID
+========================================== */
+
+.cube-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+    align-items: stretch;
+}
+
+/* ==========================================
+   PRODUCT CARDS
+========================================== */
+
+.cube-card {
+    min-width: 0;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.cube-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(146, 120, 255, 0.5);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================
+   PRODUCT IMAGE
+========================================== */
+
+.cube-card-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.82;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 65%,
+            rgba(146, 120, 255, 0.13),
+            transparent 65%
+        ),
+        var(--background);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.cube-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    padding: 13px;
+
+    transition: transform 0.3s ease;
+}
+
+.cube-card:hover .cube-card-image img {
+    transform: scale(1.045);
+}
+
+.cube-image-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--primary);
+    font-size: 58px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(146, 120, 255, 0.13),
+            transparent 65%
+        );
+}
+
+.cube-primary-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    padding: 5px 9px;
+
+    background: var(--primary);
+    color: white;
+
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   PRODUCT INFORMATION
+========================================== */
+
+.cube-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 14px 15px 13px;
+    gap: 7px;
+}
+
+.cube-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.cube-card-heading > div {
+    min-width: 0;
+}
+
+.cube-card-heading h3 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.cube-card-brand {
+    margin-bottom: 3px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cube-card-model {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    min-height: 18px;
+}
+
+/* ==========================================
+   FAVOURITE BUTTON
+========================================== */
+
+.cube-favourite-button {
+    flex-shrink: 0;
+
+    width: 31px;
+    height: 31px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--text-muted);
+    font-size: 17px;
+}
+
+.cube-favourite-button:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.cube-favourite-button.active {
+    background: var(--primary-soft);
+    border-color: rgba(146, 120, 255, 0.4);
+    color: var(--primary);
+}
+
+/* ==========================================
+   EVENT AND FEATURE BADGES
+========================================== */
+
+.cube-card-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-top: 3px;
+    min-height: 27px;
+}
+
+.cube-card-details span {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 9px;
+
+    background: var(--primary-soft);
+    border: 1px solid rgba(146, 120, 255, 0.15);
+    border-radius: 20px;
+
+    color: var(--primary-hover);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+/* ==========================================
+   PRICE AND ACTIONS
+========================================== */
+
+.cube-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: auto;
+    padding-top: 12px;
+
+    border-top: 1px solid var(--border);
+}
+
+.cube-card-footer > strong {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.cube-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cube-card-actions button {
+    padding: 6px 8px;
+
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.cube-card-actions button:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--text);
+}
+
+.cube-card-actions button[data-action="delete"]:hover {
+    background: rgba(241, 111, 145, 0.1);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+/* ==========================================
+   EMPTY COLLECTION
+========================================== */
+
+.cube-empty-state {
+    grid-column: 1 / -1;
+
+    min-height: 250px;
+    padding: 45px 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    background: var(--surface);
+    border: 1px dashed var(--border-light);
+    border-radius: var(--radius);
+
+    text-align: center;
+}
+
+.cube-empty-state h3 {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cube-empty-state p {
+    max-width: 420px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* ==========================================
+   ADD / EDIT CUBE MODAL
+========================================== */
+
+.cube-form-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(5, 6, 13, 0.78);
+    backdrop-filter: blur(9px);
+
+    animation: cubeModalFade 0.2s ease;
+}
+
+@keyframes cubeModalFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.cube-form-panel {
+    width: 100%;
+    max-width: 660px;
+    max-height: min(90vh, 850px);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 17px;
+
+    box-shadow: 0 25px 90px rgba(0, 0, 0, 0.55);
+
+    animation: cubeModalSlide 0.25s ease;
+}
+
+@keyframes cubeModalSlide {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal header */
+
+.cube-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 23px 27px;
+
+    border-bottom: 1px solid var(--border);
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(146, 120, 255, 0.1),
+            transparent 70%
+        );
+}
+
+.cube-form-header h3 {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.cube-form-header p {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.cube-form-header button {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--text-secondary);
+    font-size: 21px;
+}
+
+.cube-form-header button:hover {
+    background: var(--surface-hover);
+    border-color: var(--primary);
+    color: var(--text);
+}
+
+/* Form layout */
+
+#cube-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 16px;
+
+    padding: 24px 27px 27px;
+}
+
+#cube-form > label {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#cube-form > label:first-of-type,
+#cube-form > label:nth-of-type(4),
+#cube-form > label:nth-of-type(5),
+#cube-form > label:nth-of-type(8) {
+    grid-column: 1 / -1;
+}
+
+#cube-form input:not([type="hidden"]),
+#cube-form select,
+#cube-form textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 11px 13px;
+
+    background: var(--background);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 400;
+
+    outline: none;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#cube-form input:not([type="hidden"]) {
+    min-height: 43px;
+}
+
+#cube-form select {
+    min-height: 43px;
+    cursor: pointer;
+}
+
+#cube-form textarea {
+    min-height: 95px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+#cube-form input::placeholder,
+#cube-form textarea::placeholder {
+    color: var(--text-muted);
+}
+
+#cube-form input:focus,
+#cube-form select:focus,
+#cube-form textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+#cube-form input[type="date"] {
+    color-scheme: dark;
+}
+
+#cube-form select option {
+    background: var(--surface-raised);
+    color: var(--text);
+}
+
+/* Custom event field */
+
+#custom-event-field[hidden] {
+    display: none !important;
+}
+
+#custom-event-field {
+    grid-column: 1 / -1;
+}
+
+/* Form buttons */
+
+.cube-form-actions {
+    grid-column: 1 / -1;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+
+    padding-top: 18px;
+    margin-top: 3px;
+
+    border-top: 1px solid var(--border);
+}
+
+.cube-form-actions button {
+    min-height: 42px;
+    padding: 10px 19px;
+
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+#cancel-cube-form {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-light);
+    color: var(--text-secondary);
+}
+
+#cancel-cube-form:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.cube-form-actions .primary-button {
+    min-width: 125px;
+}
+
+.cube-form-actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   SCROLLBARS
+========================================== */
+
+.cube-form-panel {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-light) transparent;
+}
+
+.cube-form-panel::-webkit-scrollbar {
+    width: 7px;
+}
+
+.cube-form-panel::-webkit-scrollbar-thumb {
+    background: var(--border-light);
+    border-radius: 10px;
+}
+
+/* ==========================================
+   RESPONSIVE — LAPTOP
+========================================== */
+
+@media (max-width: 1250px) {
+    .cube-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cubes-page {
+        padding: 25px 24px 40px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE — TABLET
+========================================== */
+
+@media (max-width: 900px) {
+    .cube-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cubes-collection-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cubes-filters {
+        width: 100%;
+    }
+
+    .cube-card-image {
+        aspect-ratio: 1 / 0.78;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE — MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+    .cubes-page {
+        padding: 20px 15px 35px;
+    }
+
+    .cubes-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cubes-header h2 {
+        font-size: 23px;
+    }
+
+    .cubes-header .primary-button {
+        width: 100%;
+    }
+
+    .cubes-overview {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .cube-stat-card {
+        min-height: 85px;
+        padding: 16px 19px;
+    }
+
+    .cube-stat-card strong {
+        font-size: 25px;
+    }
+
+    .cubes-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .cube-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .cube-card-content {
+        padding: 11px;
+    }
+
+    .cube-card-heading h3 {
+        font-size: 13px;
+    }
+
+    .cube-card-model {
+        font-size: 11px;
+    }
+
+    .cube-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cube-card-actions {
+        width: 100%;
+    }
+
+    .cube-card-actions button {
+        flex: 1;
+    }
+
+    .cube-form-popup {
+        padding: 12px;
+    }
+
+    .cube-form-panel {
+        max-height: 94vh;
+    }
+
+    .cube-form-header {
+        padding: 18px;
+    }
+
+    #cube-form {
+        grid-template-columns: 1fr;
+        padding: 19px;
+        gap: 14px;
+    }
+
+    #cube-form > label {
+        grid-column: 1 / -1;
+    }
+
+    .cube-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cube-form-actions button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   VERY SMALL SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+    .cube-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cube-card-image {
+        aspect-ratio: 1 / 0.8;
+    }
+}
+
+
+/* ==========================================
+   CUBETRACK — COMPACT COLLECTION LAYOUT
+========================================== */
+
+.cubes-page {
+    box-sizing: border-box;
+    width: 100%;
+    height: calc(100vh - 90px);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px 26px 30px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--surface);
+}
+
+/* Page scrollbar */
+.cubes-page::-webkit-scrollbar {
+    width: 9px;
+}
+
+.cubes-page::-webkit-scrollbar-track {
+    background: var(--surface);
+}
+
+.cubes-page::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border: 2px solid var(--surface);
+    border-radius: 10px;
+}
+
+/* Header */
+.cubes-header {
+    margin-bottom: 17px;
+}
+
+.cubes-header h2 {
+    font-size: 24px;
+}
+
+.cubes-header p {
+    font-size: 13px;
+}
+
+/* Add cube button */
+.cubes-header .primary-button {
+    padding: 10px 16px;
+    font-size: 13px;
+}
+
+/* Smaller statistics */
+.cubes-overview {
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.cube-stat-card {
+    min-height: 78px;
+    padding: 13px 19px;
+    gap: 3px;
+}
+
+.cube-stat-card span {
+    font-size: 12px;
+}
+
+.cube-stat-card strong {
+    font-size: 24px;
+}
+
+/* Collection heading and filters */
+.cubes-collection-header {
+    margin-bottom: 14px;
+}
+
+.cubes-collection-header h3 {
+    font-size: 18px;
+}
+
+.cubes-collection-header p {
+    font-size: 11px;
+}
+
+.cubes-filters input,
+.cubes-filters select {
+    height: 39px;
+    font-size: 12px;
+}
+
+/* Grid */
+.cube-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 220px));
+    gap: 15px;
+    align-items: start;
+    justify-content: start;
+
+    width: 100%;
+    min-height: 0;
+    max-height: none;
+
+    overflow: visible;
+    padding: 0 0 15px;
+}
+
+/* Compact cards */
+.cube-card {
+    width: 100%;
+    max-width: 220px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Smaller image */
+.cube-card-image {
+    height: 125px;
+    min-height: 125px;
+    aspect-ratio: auto;
+}
+
+.cube-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 9px;
+}
+
+.cube-image-placeholder {
+    font-size: 35px;
+}
+
+/* Compact information */
+.cube-card-content {
+    padding: 10px;
+    gap: 5px;
+}
+
+.cube-card-brand {
+    font-size: 9px;
+    margin-bottom: 2px;
+}
+
+.cube-card-heading h3 {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.cube-card-model {
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.cube-card-details {
+    gap: 4px;
+    margin-top: 3px;
+}
+
+.cube-card-details span {
+    font-size: 9px;
+    padding: 3px 6px;
+}
+
+/* Footer */
+.cube-card-footer {
+    padding-top: 8px;
+    gap: 6px;
+}
+
+.cube-card-footer > strong {
+    font-size: 13px;
+}
+
+.cube-card-actions {
+    gap: 4px;
+}
+
+.cube-card-actions button {
+    padding: 5px 6px;
+    font-size: 9px;
+}
+
+/* Smaller screens */
+@media (max-width: 900px) {
+    .cubes-page {
+        padding: 18px;
+    }
+
+    .cube-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cube-card {
+        max-width: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .cubes-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .cube-stat-card {
+        padding: 10px;
+        min-height: 68px;
+    }
+
+    .cube-stat-card strong {
+        font-size: 20px;
+    }
+
+    .cube-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cubes-collection-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cubes-filters {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .cube-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   UNIFORM CUBE CARDS
+========================================== */
+
+.cube-grid {
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+    .cube-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+}
+
+.cube-card {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-height: 430px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.cube-card-image {
+    height: 180px;
+    min-height: 180px;
+    aspect-ratio: auto;
+    flex-shrink: 0;
+}
+
+.cube-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.cube-card-heading {
+    min-height: 55px;
+}
+
+.cube-card-heading > div {
+    flex: 1;
+}
+
+.cube-card-heading h3 {
+  display: -webkit-box;
+-webkit-line-clamp: 2;
+line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+.cube-card-model {
+    min-height: 52px;
+    max-height: 52px;
+    overflow: hidden;
+}
+
+.cube-card-details {
+    min-height: 34px;
+    align-content: flex-start;
+}
+
+.cube-card-footer {
+    margin-top: auto;
+    min-height: 52px;
+    flex-wrap: wrap;
+}
+
+/* Keep card heights consistent on smaller screens */
+@media (max-width: 600px) {
+    .cube-card {
+        min-height: 400px;
+    }
+
+    .cube-card-image {
+        height: 145px;
+        min-height: 145px;
+    }
+
+    .cube-card-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+/* Primary cube button */
+
+.cube-primary-button {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.cube-primary-button:hover {
+    border-color: #eabf45;
+    color: #eabf45;
+}
+
+.cube-primary-button.active {
+    background: rgba(234, 191, 69, 0.13);
+    border-color: #eabf45;
+    color: #eabf45;
+}
+

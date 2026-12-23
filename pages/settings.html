@@ -1,0 +1,45 @@
+<section id="settings-page" class="settings-page">
+  <header class="settings-intro"><div><p class="settings-eyebrow">CUBETRACK PREFERENCES</p><h2>Settings</h2><p>Manage your account, timer, appearance and data.</p></div></header>
+  <div class="settings-layout">
+    <nav class="settings-nav" aria-label="Settings sections">
+      <button class="settings-nav-item active" data-section="account">◉ <span>Account</span></button>
+      <button class="settings-nav-item" data-section="appearance">◐ <span>Appearance</span></button>
+      <button class="settings-nav-item" data-section="timer">⏱ <span>Timer</span></button>
+      <button class="settings-nav-item" data-section="data">⇅ <span>Data management</span></button>
+      <button class="settings-nav-item" data-section="security">⬡ <span>Security</span></button>
+    </nav>
+    <div class="settings-content">
+      <section class="settings-panel active" data-panel="account">
+        <div class="settings-panel-heading"><h3>Account</h3><p>Your CubeTrack account details.</p></div>
+        <div class="settings-info-row"><div><strong>Email address</strong><small>Used to sign in to CubeTrack.</small></div><span id="settings-email" class="settings-value">Loading…</span></div>
+        <div class="settings-info-row"><div><strong>Account ID</strong><small>Your unique account identifier.</small></div><span id="settings-user-id" class="settings-value settings-mono">—</span></div>
+        <div class="settings-note">Your solves, records, cubes and achievements are associated with your account.</div>
+      </section>
+      <section class="settings-panel" data-panel="appearance" hidden>
+        <div class="settings-panel-heading"><h3>Appearance</h3><p>Choose how CubeTrack looks on this device.</p></div>
+        <div class="settings-choice-grid">
+          <button class="settings-theme-card selected" data-theme-choice="dark"><span class="theme-preview theme-dark"></span><strong>Dark</strong><small>CubeTrack's original dark appearance</small></button>
+          <button class="settings-theme-card" data-theme-choice="light"><span class="theme-preview theme-light"></span><strong>Light</strong><small>A brighter interface</small></button>
+        </div>
+        <p class="settings-feedback" id="theme-feedback" role="status">Appearance is saved on this device.</p>
+      </section>
+      <section class="settings-panel" data-panel="timer" hidden>
+        <div class="settings-panel-heading"><h3>Timer preferences</h3><p>Configure inspection, controls, shortcuts and sounds.</p></div>
+        <div class="settings-info-row"><div><strong>Timer configuration</strong><small>All existing timer options, including inspection and keyboard shortcuts.</small></div><button class="settings-action" id="open-timer-settings">Open timer settings ↗</button></div>
+        <div class="settings-note">Timer preferences are saved automatically on this device and apply to the Timer page.</div>
+      </section>
+      <section class="settings-panel" data-panel="data" hidden>
+        <div class="settings-panel-heading"><h3>Data management</h3><p>Keep a copy of your solves and move your data safely.</p></div>
+        <div class="settings-data-card"><div><strong>Export solve history</strong><small>Download your solves as a CSV spreadsheet.</small></div><button class="settings-action" id="export-solves">Export CSV</button></div>
+        <div class="settings-data-card"><div><strong>Full CubeTrack backup</strong><small>Download a JSON backup of the solve history currently loaded in CubeTrack.</small></div><button class="settings-action" id="export-backup">Download backup</button></div>
+        <div class="settings-data-card settings-import-card"><div><strong>Import csTimer history</strong><small>Import a csTimer .txt export, preserving sessions, events and penalties.</small><span class="settings-warning">Import is not enabled in this build: the existing importer is tied to one historical file and fixed session mapping. We need to replace it with a user-safe importer before allowing uploads.</span></div><button class="settings-action" disabled title="A general multi-user importer is not yet configured">Coming next</button></div>
+        <div class="settings-note">Exports contain your own solve data. Store backup files somewhere safe.</div>
+      </section>
+      <section class="settings-panel" data-panel="security" hidden>
+        <div class="settings-panel-heading"><h3>Privacy & security</h3><p>Manage your signed-in session.</p></div>
+        <div class="settings-info-row"><div><strong>Sign out</strong><small>Sign out of CubeTrack on this device.</small></div><button class="settings-danger" id="settings-signout">Sign out</button></div>
+        <div class="settings-note">Account deletion and password management are handled through your authentication provider and are not exposed here yet.</div>
+      </section>
+    </div>
+  </div>
+</section>

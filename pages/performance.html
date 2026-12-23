@@ -1,0 +1,56 @@
+<section id="performance-page" class="performance-page">
+  <header class="performance-heading">
+    <div><div class="performance-title-row"><span class="performance-title-icon">▥</span><div><h2>Performance</h2><p>Analyse your solves, track your progress and see how you're improving over time.</p></div></div></div>
+  </header>
+
+  <section class="performance-filters" aria-label="Performance filters">
+    <label>Event<select id="performance-event"><option value="all">All Events</option></select></label>
+    <label>Date range<select id="performance-range"><option value="all">All Time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="custom">Custom range</option></select></label>
+    <label class="performance-custom-date" id="performance-from-wrap" hidden>From<input id="performance-from" type="date"></label>
+    <label class="performance-custom-date" id="performance-to-wrap" hidden>To<input id="performance-to" type="date"></label>
+  </section>
+
+  <div id="performance-status" class="performance-status" hidden></div>
+  <section class="performance-summary-grid">
+    <article class="performance-stat-card"><span class="performance-stat-icon">◷</span><div><span>Total solves</span><strong id="performance-total-solves">—</strong><small id="performance-solves-change">Selected period</small></div></article>
+    <article class="performance-stat-card"><span class="performance-stat-icon">◴</span><div><span>Mean time</span><strong id="performance-mean">—</strong><small id="performance-mean-change">Valid solves only</small></div></article>
+    <article class="performance-stat-card"><span class="performance-stat-icon">▱</span><div><span>Best Ao5</span><strong id="performance-ao5">—</strong><small>Within selected period</small></div></article>
+    <article class="performance-stat-card"><span class="performance-stat-icon">◷</span><div><span>Practice time</span><strong id="performance-practice-time">—</strong><small>Estimated solve time</small></div></article>
+  </section>
+
+  <section class="performance-main-grid">
+    <article class="performance-panel performance-progression-panel">
+      <div class="performance-panel-heading"><div><h3>Performance progression</h3><p>Mean solve time over time</p></div><label class="performance-compact-select">Metric<select id="performance-metric"><option value="mean">Mean</option><option value="ao5">Ao5</option><option value="ao12">Ao12</option><option value="ao100">Ao100</option></select></label></div>
+      <div class="performance-chart-wrap"><canvas id="performance-progression-chart" aria-label="Performance progression chart"></canvas><div id="performance-progression-empty" class="performance-empty" hidden>Not enough dated solves to show this chart.</div></div>
+    </article>
+    <article class="performance-panel">
+      <div class="performance-panel-heading"><div><h3>Solve time distribution</h3><p>How your valid solves are spread out</p></div><strong id="performance-deviation" class="performance-pill">σ —</strong></div>
+      <div class="performance-chart-wrap performance-distribution-wrap"><canvas id="performance-distribution-chart" aria-label="Solve time distribution chart"></canvas><div id="performance-distribution-empty" class="performance-empty" hidden>No valid solves in this period.</div></div>
+    </article>
+  </section>
+
+  <section class="performance-detail-stats">
+    <article class="performance-mini-stat"><span>Consistency</span><strong id="performance-consistency">—</strong><small>Standard deviation</small></article>
+    <article class="performance-mini-stat"><span>DNF rate</span><strong id="performance-dnf">—</strong><small id="performance-dnf-count">Of selected solves</small></article>
+    <article class="performance-mini-stat"><span>Best single</span><strong id="performance-best-single">—</strong><small>Within selected period</small></article>
+    <article class="performance-mini-stat"><span>Average solves/day</span><strong id="performance-solves-day">—</strong><small>Across active date range</small></article>
+  </section>
+
+  <section class="performance-period-grid">
+    <article class="performance-panel performance-period-panel">
+      <div class="performance-panel-heading"><div><h3>Weekly performance</h3><p>Mean time and solve volume, with complete history</p></div><div class="performance-period-controls"><button type="button" id="performance-week-older" aria-label="Older weeks">←</button><span id="performance-week-page-label">Latest weeks</span><button type="button" id="performance-week-newer" aria-label="Newer weeks">→</button></div></div>
+      <div class="performance-chart-wrap performance-small-chart"><canvas id="performance-week-chart"></canvas></div>
+      <div class="performance-history-wrap"><table><thead><tr><th>Week</th><th>Solves</th><th>Mean</th><th>Best Ao5</th><th>Δ Mean</th></tr></thead><tbody id="performance-week-table"></tbody></table><div id="performance-week-empty" class="performance-empty-inline" hidden>No weekly history for this selection.</div></div>
+    </article>
+    <article class="performance-panel performance-period-panel">
+      <div class="performance-panel-heading"><div><h3>Monthly performance</h3><p>Mean time and solve volume, across every year</p></div><div class="performance-period-controls"><button type="button" id="performance-month-older" aria-label="Older months">←</button><span id="performance-month-page-label">Latest months</span><button type="button" id="performance-month-newer" aria-label="Newer months">→</button></div></div>
+      <div class="performance-chart-wrap performance-small-chart"><canvas id="performance-month-chart"></canvas></div>
+      <div class="performance-history-wrap"><table><thead><tr><th>Month</th><th>Solves</th><th>Mean</th><th>Best Ao5</th><th>Δ Mean</th></tr></thead><tbody id="performance-month-table"></tbody></table><div id="performance-month-empty" class="performance-empty-inline" hidden>No monthly history for this selection.</div></div>
+    </article>
+  </section>
+
+  <section class="performance-panel performance-events-panel">
+    <div class="performance-panel-heading"><div><h3>Event comparison</h3><p>Compare your practice and average times across events</p></div></div>
+    <div class="performance-history-wrap"><table><thead><tr><th>Event</th><th>Solves</th><th>Mean</th><th>Best Ao5</th><th>Best single</th></tr></thead><tbody id="performance-event-table"></tbody></table><div id="performance-event-empty" class="performance-empty-inline" hidden>No event data for this period.</div></div>
+  </section>
+</section>

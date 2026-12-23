@@ -1,0 +1,31 @@
+/* Quick achievement access */
+.achievement-quick-access { position: relative; margin-left: auto; }
+.achievement-quick-button { position: relative; width: 42px; height: 42px; display: grid; place-items: center; font-size: 18px; }
+.achievement-notification-dot { position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; border-radius: 50%; background: #f06b78; border: 2px solid #151824; }
+.achievement-quick-panel { position: absolute; top: calc(100% + 12px); right: 0; width: min(390px, calc(100vw - 28px)); max-height: min(70vh, 620px); overflow-y: auto; padding: 20px; background: #202436; border: 1px solid var(--border); border-radius: 15px; box-shadow: 0 18px 50px #0008; z-index: 30; }
+.achievement-quick-panel[hidden], .achievement-unlock-toast[hidden] { display: none; }
+.achievement-quick-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.achievement-quick-header h2 { margin: 0; font-size: 17px; }
+.achievement-quick-header p, .achievement-quick-empty { color: var(--text-muted); font-size: 12px; margin: 5px 0 0; line-height: 1.5; }
+.achievement-quick-header button, .achievement-unlock-toast > button { border: 0; background: transparent; color: var(--text-muted); font-size: 24px; cursor: pointer; line-height: 1; }
+.achievement-quick-section { margin-top: 18px; }
+.achievement-quick-section h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 0 0 10px; }
+.achievement-quick-list { display: grid; gap: 9px; }
+.achievement-quick-item { padding: 11px 12px; background: #292e42; border: 1px solid #373d54; border-radius: 10px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 5px 10px; align-items: center; }
+.achievement-quick-item-details { min-width: 0; display: grid; gap: 4px; }
+.achievement-quick-item-details strong { font-size: 12px; overflow-wrap: anywhere; }
+.achievement-quick-item-details span { color: var(--text-muted); font-size: 11px; }
+.achievement-quick-track { grid-column: 1 / -1; height: 5px; border-radius: 8px; background: #41475e; overflow: hidden; }
+.achievement-quick-track span { display: block; height: 100%; border-radius: inherit; background: #8b7cff; }
+.achievement-pin-button, .achievement-card-pin { border: 0; background: transparent; color: #b9adff; font-size: 11px; cursor: pointer; padding: 5px; }
+.achievement-view-all { width: 100%; margin-top: 18px; padding: 11px; border: 1px solid var(--border); border-radius: 9px; background: #292e42; color: var(--text); cursor: pointer; font-weight: 650; }
+.achievement-unlock-toast { position: fixed; top: 82px; right: 24px; z-index: 60; width: min(360px, calc(100vw - 32px)); display: flex; align-items: center; gap: 13px; padding: 15px 16px; border: 1px solid #7566d5; border-radius: 14px; background: #25283d; box-shadow: 0 15px 40px #0008; opacity: 0; transform: translateY(-10px); transition: opacity .22s ease, transform .22s ease; }
+.achievement-unlock-toast.is-visible { opacity: 1; transform: translateY(0); }
+.achievement-toast-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; background: #393452; border-radius: 12px; font-size: 22px; }
+.achievement-unlock-toast > div:nth-child(2) { display: grid; gap: 3px; min-width: 0; }
+.achievement-toast-eyebrow { color: #b9adff; text-transform: uppercase; font-size: 9px; letter-spacing: .09em; font-weight: 750; }
+.achievement-unlock-toast strong { font-size: 13px; }
+.achievement-unlock-toast #achievement-toast-xp { color: var(--text-muted); font-size: 11px; }
+.achievement-unlock-toast > button { margin-left: auto; }
+.achievement-card-pin { margin-top: 8px; border-top: 1px solid var(--border); width: 100%; text-align: left; }
+@media (max-width: 600px) { .topbar { padding-inline: 16px; } .achievement-quick-panel { right: -4px; } .achievement-unlock-toast { right: 16px; top: 72px; } }

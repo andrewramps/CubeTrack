@@ -1,0 +1,252 @@
+/* ==========================================
+   TABLET LAYOUT
+========================================== */
+
+@media (max-width: 1050px) {
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+.main-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 0;
+}
+
+    .dashboard-container {
+        padding: 26px 24px;
+    }
+
+    .dashboard-overview {
+        grid-template-columns:
+            minmax(200px, 0.85fr)
+            minmax(0, 1.4fr);
+        gap: 16px;
+    }
+
+    .overview-statistics .stat-card {
+        padding: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topbar {
+        padding: 16px 24px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE LAYOUT
+========================================== */
+
+@media (max-width: 650px) {
+
+    /* Application navigation */
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        padding: 14px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-brand {
+        padding: 0 8px 12px;
+        margin-bottom: 12px;
+    }
+
+    .sidebar-brand h2 {
+        font-size: 23px;
+    }
+
+    .sidebar-brand p {
+        display: none;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 7px;
+        padding-bottom: 5px;
+    }
+
+    .navigation-item {
+        width: auto;
+        flex-shrink: 0;
+        padding: 9px 12px;
+    }
+
+    .sidebar-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 8px 0;
+        margin-top: 12px;
+    }
+
+    .sidebar-footer span {
+        margin-bottom: 0;
+    }
+
+    .sidebar-footer button {
+        width: auto;
+        flex-shrink: 0;
+    }
+
+    /* Main content */
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .topbar {
+        min-height: 66px;
+        padding: 14px 18px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .dashboard-container {
+        padding: 22px 18px;
+    }
+
+    /* Dashboard */
+
+    .welcome {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    #event-filter {
+        width: 100%;
+    }
+
+    .dashboard-overview {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 14px;
+    }
+
+    .overview-statistics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .overview-statistics .stat-card {
+        padding: 14px 10px;
+    }
+
+    .overview-statistics .stat-card p {
+        font-size: 11px;
+    }
+
+    .overview-statistics .stat-card h2 {
+        font-size: clamp(17px, 4vw, 23px);
+        overflow-wrap: anywhere;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    #overview-view .panel {
+        min-height: 300px;
+    }
+
+    .pie-chart-container {
+        height: 230px;
+        flex: none;
+    }
+
+    .auth-card {
+        padding: 30px 24px;
+    }
+
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overview-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .overview-statistics .stat-card {
+        padding: 16px;
+    }
+
+    .overview-statistics .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .timer-brand {
+        font-size: 19px;
+    }
+}
+
+
+@media (max-width: 650px) {
+    html,
+    body {
+        height: auto;
+        overflow: auto;
+    }
+
+    #dashboard,
+    .app-layout,
+    .main-content {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+}

@@ -1,0 +1,109 @@
+/* ==========================================
+   LOGIN SCREEN
+========================================== */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(146, 120, 255, 0.13),
+            transparent 55%
+        ),
+        var(--background);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 42px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: 38px;
+    letter-spacing: -1.5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    margin: 10px 0 32px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    background: var(--background);
+    border-radius: var(--radius-small);
+    margin-bottom: 24px;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 11px;
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    border-radius: 7px;
+}
+
+.tabs button.active {
+    background: var(--primary);
+    color: white;
+}
+
+.auth-card label {
+    display: block;
+    margin: 18px 0 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--border-light);
+    background: var(--background);
+    color: var(--text);
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+#submit-button {
+    width: 100%;
+    margin-top: 26px;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-small);
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+}
+
+#submit-button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+#message {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+

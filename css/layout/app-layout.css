@@ -1,0 +1,119 @@
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+#dashboard {
+    width: 100%;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.app-layout {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.main-content {
+    height: 100vh;
+    min-height: 0;
+    margin-left: 250px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dashboard-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Achievements page scrolling */
+#achievements-page-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Timer fills the space beneath the application topbar */
+#timer-page {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+}
+
+/* Prevent the empty achievements container taking timer space */
+.main-content:has(#timer-page:not([hidden])) > #achievements-page-container {
+    display: none !important;
+}
+
+@media (max-width: 1050px) {
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .main-content {
+        margin-left: 210px;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 650px) {
+    html,
+    body {
+        height: auto;
+        overflow: auto;
+    }
+
+    #dashboard,
+    .app-layout,
+    .main-content {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
+/* Records page uses its own internal scroll region. */
+#records-page-container{flex:1 1 auto;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+#records-page-container[hidden]{display:none!important}
+
+
+/* Performance page: allow the full dashboard to scroll beneath the fixed topbar. */
+#performance-page-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+#performance-page-container[hidden] {
+    display: none !important;
+}

@@ -1,0 +1,285 @@
+/* ==========================================
+   CUBING PROFILE — fixed desktop composition
+========================================== */
+.profile-page{height:calc(100vh - 60px);min-height:0;overflow:hidden;padding:16px 22px 18px;display:grid;grid-template-rows: minmax(145px,1.08fr) minmax(150px,1.08fr) minmax(250px,1.7fr) minmax(100px,.72fr);gap:12px;color:var(--text)}
+.profile-banner,.profile-panel{background:linear-gradient(145deg,rgba(27,31,48,.98),rgba(19,22,34,.98));border:1px solid var(--border-light);border-radius:17px;box-shadow:var(--shadow);min-width:0}
+.profile-banner{position:relative;overflow:hidden;padding:16px 20px 0;background:radial-gradient(ellipse at 78% 0%,rgba(127,85,224,.22),transparent 43%),linear-gradient(115deg,#211b37,#171a2a 65%,#1d1930)}
+.profile-banner-art{position:absolute;right:20px;top:-72px;font-size:245px;line-height:1;color:rgba(137,103,236,.075);transform:rotate(-18deg);pointer-events:none}
+.profile-identity{position:relative;z-index:1;display:flex;align-items:center;gap:17px;min-height:75px}
+.profile-avatar-wrap{width:76px;height:76px;border-radius:50%;padding:4px;flex:none;background:linear-gradient(135deg,#d18aff,#7455e8);box-shadow:0 0 22px rgba(151,105,255,.28)}
+.profile-avatar{width:100%;height:100%;border-radius:50%;background:#171a2a;border:2px solid #24213b;display:grid;place-items:center;font-size:39px;overflow:hidden}.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-identity-copy{min-width:0;flex:1}.profile-name-line{display:flex;align-items:center;gap:9px}.profile-name-line h2{font-size:clamp(20px,2vw,27px);font-weight:800;letter-spacing:-.7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-member-mark{color:#a98aff;font-size:19px}.profile-identity-copy p{color:var(--text-secondary);font-size:12px;margin:1px 0 4px}.profile-meta{display:flex;gap:8px;color:var(--text-muted);font-size:10px}.profile-action-button,.profile-small-button,.profile-arrow-button{border:1px solid rgba(166,133,255,.48);background:rgba(35,29,58,.7);color:#e7ddff;border-radius:11px;padding:8px 12px;font-size:11px;font-weight:650;white-space:nowrap}.profile-action-button:hover,.profile-small-button:hover,.profile-arrow-button:hover{background:rgba(119,83,204,.25);border-color:var(--primary)}
+.profile-stat-strip{position:relative;z-index:1;margin-top:12px;border-top:1px solid rgba(190,174,255,.15);display:grid;grid-template-columns:repeat(4,1fr);height:calc(100% - 88px);min-height:48px;align-items:center}.profile-stat-strip>div{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;justify-content:center;padding:3px 12px;border-right:1px solid rgba(190,174,255,.18)}.profile-stat-strip>div:last-child{border:0}.profile-stat-icon{grid-row:1/3;font-size:21px;color:#a98aff}.profile-stat-strip strong{font-size:19px;line-height:1.1}.profile-stat-strip small{font-size:10px;color:var(--text-secondary)}
+.profile-feature-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}.profile-panel{padding:12px 14px;min-height:0;overflow:hidden}.profile-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.profile-panel-heading h3,.profile-bottom-copy h3{font-size:15px;font-weight:750;letter-spacing:-.2px}.profile-panel-heading p,.profile-bottom-copy p{font-size:10px;color:var(--text-secondary);margin-top:1px}.profile-small-button{padding:7px 10px;font-size:10px}.profile-selected-records,.profile-pinned-achievements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;height:calc(100% - 45px)}.profile-record-tile,.profile-pin-tile{border:1px solid var(--border-light);border-radius:12px;background:linear-gradient(145deg,rgba(38,35,59,.8),rgba(24,27,41,.85));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;min-width:0;gap:3px}.profile-record-tile:nth-child(3n+1){border-color:rgba(168,119,255,.7)}.profile-record-label{font-size:10px;color:var(--text-secondary)}.profile-record-value{font-size:clamp(17px,1.8vw,23px);font-weight:800;color:#b99aff;font-variant-numeric:tabular-nums}.profile-record-event{font-size:9px;color:var(--text-muted)}.profile-record-empty{color:var(--text-muted);font-size:10px}.profile-pin-tile{position:relative}.profile-pin-symbol{font-size:22px;color:#e7b84f}.profile-pin-tile strong{font-size:10px;line-height:1.25}.profile-pin-tile small{font-size:9px;color:var(--text-secondary);line-height:1.25}.profile-heading-note{font-size:10px;color:var(--text-muted)}
+.profile-events-panel{display:flex;flex-direction:column;padding:12px 14px}.profile-events-panel .profile-panel-heading{margin-bottom:9px;flex:none}.profile-event-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;flex:1;min-height:0}.profile-event-card{border:1px solid var(--event-border,rgba(146,120,255,.45));border-radius:13px;background:linear-gradient(135deg,var(--event-bg,rgba(146,120,255,.11)),rgba(24,27,41,.9));display:grid;grid-template-columns:38px 1fr;align-items:center;gap:9px;padding:12px 13px;color:var(--text);text-align:left;min-width:0;transition:transform .16s,border-color .16s,background .16s}.profile-event-card:hover{transform:translateY(-2px);border-color:var(--event-accent,#a98aff);background:var(--event-bg,rgba(146,120,255,.18))}.profile-event-icon{font-size:27px;color:var(--event-accent,#a98aff);text-align:center}.profile-event-copy{min-width:0;display:flex;flex-direction:column;gap:1px}.profile-event-copy strong{font-size:13px}.profile-event-copy b{font-size:19px;color:var(--event-accent,#c5a9ff);font-variant-numeric:tabular-nums;white-space:nowrap}.profile-event-copy small{font-size:10px;color:var(--text-muted);white-space:nowrap}
+.profile-bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}.profile-bottom-card{display:flex;align-items:center;gap:12px;padding:10px 15px;position:relative}.profile-bottom-icon{font-size:29px;color:#a98aff;flex:none}.profile-bottom-copy{min-width:0;flex:1}.profile-bottom-copy>strong{display:block;font-size:19px;color:#c6a6ff;line-height:1.2;margin-top:3px}.profile-bottom-copy>small{font-size:10px;color:var(--text-secondary)}.profile-arrow-button{width:31px;height:31px;padding:0;font-size:22px}.profile-journey-stats{display:flex;gap:22px;margin-top:6px}.profile-journey-stats span{display:flex;flex-direction:column}.profile-journey-stats strong{font-size:15px}.profile-journey-stats small{font-size:9px;color:var(--text-secondary)}
+.profile-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px}.profile-modal-backdrop{position:absolute;inset:0;background:rgba(4,5,12,.76);backdrop-filter:blur(7px)}.profile-modal-card{position:relative;z-index:1;width:min(560px,96vw);max-height:min(78vh,680px);overflow:auto;border:1px solid var(--border-light);border-radius:18px;background:#171a29;box-shadow:0 24px 80px rgba(0,0,0,.5);padding:23px}.profile-modal-x{position:absolute;right:14px;top:10px;border:0;background:transparent;color:var(--text-secondary);font-size:25px}.profile-modal-card h3{font-size:19px;margin:0 28px 5px 0}.profile-modal-card .modal-subtitle{font-size:12px;color:var(--text-secondary);margin-bottom:17px}.profile-form-label{display:block;font-size:11px;color:var(--text-secondary);margin:12px 0 6px}.profile-modal-card input[type=text],.profile-modal-card select{width:100%;border:1px solid var(--border-light);border-radius:9px;background:#10131e;color:var(--text);padding:10px 11px;outline:none}.profile-avatar-choices{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.profile-avatar-choice{width:43px;height:43px;border:1px solid var(--border-light);border-radius:12px;background:#22263a;font-size:23px}.profile-avatar-choice.active{border-color:var(--primary);box-shadow:0 0 0 2px rgba(146,120,255,.2)}.profile-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.profile-modal-actions button{border:1px solid var(--border-light);border-radius:9px;background:#24283a;color:var(--text);padding:9px 14px;font-size:12px}.profile-modal-actions .primary{background:var(--primary);border-color:var(--primary);color:#fff}.profile-record-options{display:grid;gap:8px;max-height:44vh;overflow:auto}.profile-record-option{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--border);border-radius:10px;background:#1d2131;font-size:12px}.profile-record-option span{flex:1}.profile-record-option b{color:#c3a4ff;font-variant-numeric:tabular-nums}.profile-record-option input{accent-color:var(--primary)}.profile-event-detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}.profile-event-detail{background:#222638;border:1px solid var(--border);border-radius:10px;padding:12px}.profile-event-detail small{display:block;color:var(--text-secondary);font-size:10px}.profile-event-detail strong{font-size:19px;font-variant-numeric:tabular-nums}.profile-modal-note{font-size:10px;color:var(--text-muted);margin-top:12px}
+@media(max-height:760px) and (min-width:900px){.profile-page{padding:10px 16px;gap:8px;grid-template-rows:minmax(128px,1fr) minmax(132px,1fr) minmax(190px,1.4fr) minmax(86px,.65fr)}.profile-banner{padding:11px 16px 0}.profile-identity{min-height:65px}.profile-avatar-wrap{width:62px;height:62px}.profile-avatar{font-size:31px}.profile-stat-strip{margin-top:7px}.profile-panel{padding:9px 11px}.profile-event-grid{gap:7px}.profile-event-card{padding:8px 9px}}
+@media(max-width:1050px){.profile-page{overflow:auto;height:auto;min-height:calc(100vh - 60px);grid-template-rows:auto auto auto auto}.profile-event-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto}.profile-feature-row,.profile-bottom-row{grid-template-columns:1fr}.profile-selected-records,.profile-pinned-achievements{min-height:105px}}
+@media(max-width:650px){.profile-page{padding:12px;overflow:visible}.profile-identity{flex-wrap:wrap}.profile-action-button{margin-left:auto}.profile-stat-strip{grid-template-columns:repeat(2,1fr);height:auto;padding:8px 0}.profile-stat-strip>div{padding:7px}.profile-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-selected-records,.profile-pinned-achievements{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-panel-heading{align-items:flex-start}.profile-heading-note{display:none}.profile-bottom-row{grid-template-columns:1fr}}
+
+/* ==========================================
+   FINAL PROFILE FIT & EVENT CARD POLISH
+   Overrides: keep the desktop profile inside
+   the app's content viewport and prevent spill.
+========================================== */
+.profile-page{
+  box-sizing:border-box;
+  height:100%;
+  max-height:100%;
+  min-height:0;
+  padding:10px 18px 12px;
+  gap:9px;
+  grid-template-rows:minmax(126px,.92fr) minmax(132px,.96fr) minmax(205px,1.48fr) minmax(84px,.62fr);
+}
+.profile-page *,
+.profile-page *::before,
+.profile-page *::after{box-sizing:border-box}
+
+/* Slightly tighter profile header and stats */
+.profile-banner{padding:12px 17px 0}
+.profile-identity{min-height:66px;gap:14px}
+.profile-avatar-wrap{width:66px;height:66px;padding:3px}
+.profile-avatar{font-size:33px}
+.profile-stat-strip{margin-top:8px;height:calc(100% - 76px);min-height:42px}
+.profile-stat-icon{font-size:18px}
+.profile-stat-strip strong{font-size:17px}
+.profile-stat-strip small{font-size:9px}
+.profile-stat-strip>div{column-gap:7px;padding:2px 9px}
+
+/* Records and achievement tiles: keep all copy within the panel */
+.profile-panel{padding:10px 12px}
+.profile-panel-heading{margin-bottom:7px;gap:8px}
+.profile-panel-heading h3,.profile-bottom-copy h3{font-size:14px;line-height:1.15}
+.profile-panel-heading p,.profile-bottom-copy p{font-size:9px;line-height:1.2}
+.profile-small-button{padding:6px 9px;font-size:9px}
+.profile-selected-records,
+.profile-pinned-achievements{height:calc(100% - 39px);gap:7px}
+.profile-record-tile,.profile-pin-tile{padding:6px 5px;gap:2px;border-radius:10px;min-height:0}
+.profile-record-label{font-size:9px;line-height:1.15}
+.profile-record-value{font-size:clamp(15px,1.45vw,20px);line-height:1.05}
+.profile-record-event{font-size:8px;line-height:1.1}
+.profile-record-empty{font-size:9px;line-height:1.2}
+.profile-pin-symbol{font-size:19px;line-height:1.05}
+.profile-pin-tile strong{font-size:9px;line-height:1.15}
+.profile-pin-tile small{font-size:8px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Two-row event collection: compact, balanced cards with PB labels inside */
+.profile-events-panel{padding:10px 12px;min-height:0}
+.profile-events-panel .profile-panel-heading{margin-bottom:7px}
+.profile-event-grid{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:7px;
+  min-height:0;
+}
+.profile-event-card{
+  box-sizing:border-box;
+  min-height:0;
+  overflow:hidden;
+  grid-template-columns:29px minmax(0,1fr);
+  gap:7px;
+  padding:6px 9px;
+  border-radius:11px;
+  align-items:center;
+}
+.profile-event-icon{font-size:23px;line-height:1}
+.profile-event-copy{min-width:0;gap:1px;overflow:hidden}
+.profile-event-copy strong{font-size:11px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-event-copy b{font-size:17px;line-height:1.12;letter-spacing:-.2px}
+.profile-event-copy small{display:block;font-size:8px;line-height:1.1;margin-top:1px;white-space:nowrap}
+
+/* Bottom cards: keep collection and journey summaries compact */
+.profile-bottom-card{padding:8px 12px;gap:9px}
+.profile-bottom-icon{font-size:25px}
+.profile-bottom-copy>strong{font-size:17px;line-height:1.1;margin-top:2px}
+.profile-bottom-copy>small{font-size:9px;line-height:1.1}
+.profile-arrow-button{width:28px;height:28px;font-size:20px}
+.profile-journey-stats{gap:17px;margin-top:4px}
+.profile-journey-stats strong{font-size:13px;line-height:1.1}
+.profile-journey-stats small{font-size:8px;line-height:1.1}
+
+/* Short desktop viewports need a denser composition, not clipping */
+@media(max-height:760px) and (min-width:1051px){
+  .profile-page{padding:7px 14px 9px;gap:7px;grid-template-rows:minmax(112px,.88fr) minmax(118px,.92fr) minmax(185px,1.48fr) minmax(76px,.58fr)}
+  .profile-banner{padding:9px 14px 0}
+  .profile-identity{min-height:58px}
+  .profile-avatar-wrap{width:56px;height:56px}
+  .profile-avatar{font-size:28px}
+  .profile-stat-strip{margin-top:6px;height:calc(100% - 66px)}
+  .profile-panel{padding:8px 10px}
+  .profile-event-grid{gap:6px}
+  .profile-event-card{padding:5px 7px;grid-template-columns:25px minmax(0,1fr);gap:5px}
+  .profile-event-icon{font-size:20px}
+  .profile-event-copy b{font-size:15px}
+}
+
+@media(max-width:1050px){
+  .profile-page{height:auto;max-height:none;min-height:calc(100vh - 60px);padding:12px;overflow:auto;grid-template-rows:auto auto auto auto;gap:10px}
+  .profile-event-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto}
+  .profile-event-card{min-height:72px}
+}
+@media(max-width:650px){
+  .profile-page{padding:10px;overflow:visible}
+  .profile-event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-event-card{min-height:68px}
+}
+
+/* Restore the fuller profile banner while keeping its stats fully visible. */
+.profile-page{
+  grid-template-rows:minmax(176px,1.18fr) minmax(145px,1fr) minmax(240px,1.6fr) minmax(96px,.68fr);
+}
+.profile-banner{
+  display:flex;
+  flex-direction:column;
+  padding:16px 20px 5px;
+}
+.profile-identity{min-height:78px;flex:none}
+.profile-avatar-wrap{width:76px;height:76px}
+.profile-avatar{font-size:39px}
+.profile-stat-strip{
+  height:auto;
+  min-height:58px;
+  flex:1;
+  margin-top:10px;
+  padding:5px 0 3px;
+  align-items:center;
+}
+.profile-stat-strip>div{padding:4px 12px}
+.profile-stat-strip strong{line-height:1.1}
+.profile-stat-strip small{line-height:1.2;white-space:nowrap}
+
+@media(max-height:760px) and (min-width:1051px){
+  .profile-page{grid-template-rows:minmax(150px,1.08fr) minmax(118px,.92fr) minmax(185px,1.48fr) minmax(76px,.58fr)}
+  .profile-banner{padding:11px 16px 4px}
+  .profile-identity{min-height:66px}
+  .profile-avatar-wrap{width:64px;height:64px}
+  .profile-avatar{font-size:32px}
+  .profile-stat-strip{height:auto;min-height:55px;margin-top:7px;padding:4px 0 2px}
+}
+
+/* Final breathing room beneath the bottom profile panels. */
+.profile-page{padding-bottom:24px}
+.profile-bottom-card{padding-bottom:15px}
+
+/* Keep the full profile clear of the bottom edge/taskbar on desktop. */
+@media (min-width:1051px){
+  .profile-page{
+    height:calc(100% - 20px);
+    max-height:calc(100% - 20px);
+    min-height:0;
+    box-sizing:border-box;
+    padding-bottom:14px;
+    gap:8px;
+    grid-template-rows:minmax(160px,1.12fr) minmax(130px,.96fr) minmax(215px,1.5fr) minmax(82px,.62fr);
+  }
+}
+
+/* Final desktop fix: shorten the bottom summary row and keep a clear gap
+   above the operating-system taskbar. */
+@media (min-width: 1051px) {
+  .profile-page {
+    grid-template-rows: minmax(126px, .92fr) minmax(132px, .96fr) minmax(205px, 1.48fr) 76px;
+    padding-bottom: 20px;
+  }
+  .profile-bottom-row {
+    min-height: 0;
+    height: 76px;
+  }
+  .profile-bottom-card {
+    min-height: 0;
+    height: 100%;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    overflow: hidden;
+  }
+}
+
+/* FINAL CORRECTION: restore the full-size identity banner; slim ONLY the
+   two bottom summary cards and leave a visible gap above the taskbar. */
+@media (min-width: 1051px) {
+  .profile-page {
+    grid-template-rows: minmax(160px, 1.12fr) minmax(132px, .96fr) minmax(205px, 1.48fr) 68px;
+    padding-bottom: 22px;
+    gap: 8px;
+  }
+
+  /* Restore the original, full-size profile banner. */
+  .profile-banner {
+    padding: 16px 20px 0;
+  }
+  .profile-identity {
+    min-height: 75px;
+    gap: 17px;
+  }
+  .profile-avatar-wrap {
+    width: 76px;
+    height: 76px;
+    padding: 4px;
+  }
+  .profile-avatar {
+    font-size: 39px;
+  }
+  .profile-stat-strip {
+    margin-top: 12px;
+    height: calc(100% - 88px);
+    min-height: 48px;
+  }
+  .profile-stat-icon { font-size: 21px; }
+  .profile-stat-strip strong { font-size: 19px; }
+  .profile-stat-strip small { font-size: 10px; }
+
+  /* Reduce only the bottom Cube Collection / Cubing Journey row. */
+  .profile-bottom-row {
+    height: 68px;
+    min-height: 0;
+  }
+  .profile-bottom-card {
+    height: 100%;
+    min-height: 0;
+    padding: 4px 12px;
+    overflow: hidden;
+  }
+}
+
+/* FINAL: tidy the content inside the two bottom summary cards only.
+   Keep the card dimensions and profile banner unchanged. */
+.profile-bottom-card{
+  align-items:center;
+  padding:7px 12px;
+  gap:9px;
+}
+.profile-bottom-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:2px;
+  min-width:0;
+}
+.profile-bottom-copy h3{
+  margin:0;
+  font-size:14px;
+  line-height:1.15;
+}
+.profile-bottom-copy p{
+  margin:0;
+  font-size:9px;
+  line-height:1.15;
+}
+.profile-bottom-copy>strong{
+  margin:1px 0 0;
+  font-size:17px;
+  line-height:1.05;
+}
+.profile-bottom-copy>small{
+  margin:0;
+  font-size:9px;
+  line-height:1.1;
+}
+.profile-journey-stats{
+  margin-top:2px;
+  gap:17px;
+}
+.profile-journey-stats span{gap:1px}
+.profile-journey-stats strong{font-size:13px;line-height:1.05}
+.profile-journey-stats small{font-size:8px;line-height:1.1}
