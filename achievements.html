@@ -1,0 +1,43 @@
+<section id="achievements-page" class="achievements-page" hidden>
+  <div class="achievements-header">
+    <div><p class="achievement-kicker">YOUR LONG-TERM CUBING JOURNEY</p><h2>Achievements</h2><p>Hundreds of goals. A few secrets. A lifetime of solving.</p></div>
+    <input type="search" id="achievement-search" placeholder="Search achievements..." aria-label="Search achievements">
+  </div>
+
+  <section class="achievement-hero">
+    <div class="achievement-level-emblem" id="achievement-level-icon">🌱</div>
+    <div class="achievement-level-copy"><span class="achievement-kicker">YOUR CUBETRACK LEVEL</span><h2 id="achievement-level">Level 1</h2><p id="achievement-rank">Beginner Cuber</p></div>
+    <div class="achievement-xp-block"><div class="achievement-xp-labels"><strong id="achievement-current-xp">0 XP</strong><span id="achievement-next-level-xp">100 XP to next level</span></div><div class="achievement-xp-track"><span id="achievement-xp-progress"></span></div><small>Total XP earned <b id="achievement-total-xp">0 XP</b></small></div>
+  </section>
+
+  <section class="achievement-stat-strip">
+    <article><span>Unlocked</span><strong id="achievement-unlocked-count">0</strong></article>
+    <article><span>Available</span><strong id="achievement-total-count">0</strong></article>
+    <article><span>Completion</span><strong id="achievement-completion">0%</strong></article>
+    <article><span>Practice XP</span><strong id="achievement-practice-xp">0</strong></article>
+  </section>
+
+  <section class="achievement-featured" aria-label="Featured long-term challenge">
+    <div><span class="achievement-kicker">THE LONG GAME</span><h3 id="achievement-feature-title">The Long Haul</h3><p id="achievement-feature-description">Record one million solves across all events.</p></div>
+    <div class="achievement-feature-progress"><div><strong id="achievement-feature-progress-label">0 / 1,000,000</strong><span id="achievement-feature-percent">0%</span></div><div class="achievement-xp-track"><span id="achievement-feature-progress"></span></div></div>
+  </section>
+
+  <section class="achievement-section">
+    <div class="achievement-section-heading"><div><h3>Recently unlocked</h3><p>Your latest milestones.</p></div><button type="button" class="achievement-text-button" data-status-shortcut="unlocked">View unlocked →</button></div>
+    <div id="recent-achievements" class="recent-achievements-grid"><p class="achievement-empty-state">Your achievements will appear here.</p></div>
+  </section>
+
+  <section class="achievement-section achievement-library">
+    <div class="achievement-section-heading"><div><h3>Achievement collection</h3><p>Browse your next targets, from quick wins to lifetime challenges.</p></div><span class="achievement-library-count" id="achievement-library-count">0 challenges</span></div>
+    <div class="achievement-toolbar">
+      <div class="achievement-status-filters">
+        <button class="achievement-filter active" data-status="all">All</button><button class="achievement-filter" data-status="unlocked">Unlocked</button><button class="achievement-filter" data-status="in-progress">In progress</button><button class="achievement-filter" data-status="locked">Locked</button>
+      </div>
+      <div class="achievement-selects"><select id="achievement-sort" aria-label="Sort achievements"><option value="recommended">Recommended</option><option value="progress">Closest to completion</option><option value="xp-high">Highest XP</option><option value="xp-low">Lowest XP</option><option value="name">Name A–Z</option><option value="difficulty">Rarest first</option></select><select id="achievement-event" aria-label="Filter by event"><option value="all">All events</option></select></div>
+    </div>
+    <div class="achievement-category-list" id="achievement-categories">
+      <button class="achievement-category active" data-category="all">All</button><button class="achievement-category" data-category="events">WCA events</button><button class="achievement-category" data-category="overall">Solve milestones</button><button class="achievement-category" data-category="speed">Speed</button><button class="achievement-category" data-category="consistency">Averages</button><button class="achievement-category" data-category="practice">Practice & streaks</button><button class="achievement-category" data-category="collection">Collection</button><button class="achievement-category" data-category="spending">Spending</button><button class="achievement-category" data-category="challenges">Challenges</button><button class="achievement-category" data-category="special">Special</button><button class="achievement-category" data-category="hidden">Hidden</button>
+    </div>
+    <div id="achievement-grid" class="achievement-grid"><p class="achievement-empty-state">Loading your achievement collection...</p></div>
+  </section>
+</section>

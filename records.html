@@ -1,0 +1,157 @@
+<section id="records-page" class="records-page">
+  <div class="records-heading">
+    <div class="records-heading-copy">
+      <div class="records-title-icon">🏆</div>
+      <div><h2>Records</h2><p>Your personal bests, milestones and record history.</p></div>
+    </div>
+    <label class="records-top-filter">Event scope
+      <select id="records-scope"><option value="all">All Events</option><option value="wca">WCA Events</option><option value="non-wca">Non-WCA Events</option></select>
+    </label>
+  </div>
+
+  <section class="records-summary-grid" aria-label="Records summary">
+    <article class="records-summary-card summary-gold"><span class="summary-icon">🏆</span><div><strong id="records-total-bests">—</strong><span>Personal bests</span><small>Singles and averages</small></div></article>
+    <article class="records-summary-card summary-purple"><span class="summary-icon">↗</span><div><strong id="records-recent-count">—</strong><span>Recent records</span><small>New PBs in the last 30 days</small></div></article>
+    <article class="records-summary-card summary-blue"><span class="summary-icon">◇</span><div><strong id="records-events-count">—</strong><span>Events practised</span><small>Events with recorded solves</small></div></article>
+  
+  <div id="records-history-modal" class="records-modal records-history-modal" hidden>
+    <div class="records-modal-backdrop" data-history-close></div>
+    <section class="records-modal-card records-history-card" role="dialog" aria-modal="true" aria-labelledby="records-history-title">
+      <div class="records-modal-heading"><div><h3 id="records-history-title">Complete record history</h3><p id="records-history-count">Every personal-best milestone, newest first.</p></div><button type="button" data-history-close aria-label="Close">×</button></div>
+      <div class="records-history-table-wrap"><table class="records-history-table"><thead><tr><th>Event</th><th>Record</th><th>Date achieved</th><th>Time</th><th>Improvement</th></tr></thead><tbody id="records-history-body"></tbody></table></div>
+      <div class="records-modal-footer"><span>Showing all recorded PB improvements.</span><div><button type="button" class="records-secondary-button" data-history-close>Close</button></div></div>
+    </section>
+  </div>
+
+</section>
+
+  <section class="records-featured-grid" id="records-featured" aria-label="Featured personal bests">
+  <div id="records-history-modal" class="records-modal records-history-modal" hidden>
+    <div class="records-modal-backdrop" data-history-close></div>
+    <section class="records-modal-card records-history-card" role="dialog" aria-modal="true" aria-labelledby="records-history-title">
+      <div class="records-modal-heading"><div><h3 id="records-history-title">Complete record history</h3><p id="records-history-count">Every personal-best milestone, newest first.</p></div><button type="button" data-history-close aria-label="Close">×</button></div>
+      <div class="records-history-table-wrap"><table class="records-history-table"><thead><tr><th>Event</th><th>Record</th><th>Date achieved</th><th>Time</th><th>Improvement</th></tr></thead><tbody id="records-history-body"></tbody></table></div>
+      <div class="records-modal-footer"><span>Showing all recorded PB improvements.</span><div><button type="button" class="records-secondary-button" data-history-close>Close</button></div></div>
+    </section>
+  </div>
+
+</section>
+
+  <section class="records-event-panel records-panel">
+    <div class="records-panel-heading records-event-heading">
+      <div><span class="records-panel-icon">⬡</span><div><h3>Records by event</h3><p>Your best results across every event you practise.</p></div></div>
+      <div class="records-event-filters" role="group" aria-label="Filter event type">
+        <button type="button" class="active" data-event-filter="all">All Events</button>
+        <button type="button" data-event-filter="wca">WCA Events</button>
+        <button type="button" data-event-filter="non-wca">Non-WCA</button>
+      </div>
+    </div>
+    <div class="records-table-tools"><label class="records-search"><span>⌕</span><input id="records-event-search" type="search" placeholder="Search events…" autocomplete="off"></label><span id="records-table-count" class="records-muted"></span></div>
+    <div class="records-table-scroll" tabindex="0" aria-label="Scrollable event records table">
+      <table class="records-table">
+        <thead><tr>
+          <th><button type="button" data-sort="event">Event <span>↕</span></button></th>
+          <th><button type="button" data-sort="single">Best Single <span>↕</span></button></th>
+          <th><button type="button" data-sort="ao5">Best Ao5 <span>↕</span></button></th>
+          <th><button type="button" data-sort="ao12">Best Ao12 <span>↕</span></button></th>
+          <th><button type="button" data-sort="ao100">Best Ao100 <span>↕</span></button></th>
+        </tr></thead>
+        <tbody id="records-table-body"></tbody>
+      </table>
+      <div id="records-table-empty" class="records-empty" hidden>No events match your search.</div>
+    </div>
+    <div class="records-table-foot"><span>Scroll within this table to see more events.</span><span>— means not enough valid solves yet.</span></div>
+  
+  <div id="records-history-modal" class="records-modal records-history-modal" hidden>
+    <div class="records-modal-backdrop" data-history-close></div>
+    <section class="records-modal-card records-history-card" role="dialog" aria-modal="true" aria-labelledby="records-history-title">
+      <div class="records-modal-heading"><div><h3 id="records-history-title">Complete record history</h3><p id="records-history-count">Every personal-best milestone, newest first.</p></div><button type="button" data-history-close aria-label="Close">×</button></div>
+      <div class="records-history-table-wrap"><table class="records-history-table"><thead><tr><th>Event</th><th>Record</th><th>Date achieved</th><th>Time</th><th>Improvement</th></tr></thead><tbody id="records-history-body"></tbody></table></div>
+      <div class="records-modal-footer"><span>Showing all recorded PB improvements.</span><div><button type="button" class="records-secondary-button" data-history-close>Close</button></div></div>
+    </section>
+  </div>
+
+</section>
+
+  <div class="records-lower-grid">
+    <section class="records-panel records-progression-panel">
+      <div class="records-panel-heading"><div><span class="records-panel-icon">⌁</span><div><h3>Record progression</h3><p id="records-chart-description">How your personal best has improved over time.</p></div></div></div>
+      <div class="records-chart-controls"><label>Event<select id="records-chart-event"></select></label><label>Record type<select id="records-chart-type"><option value="single">Single</option><option value="ao5">Ao5</option><option value="ao12">Ao12</option><option value="ao100">Ao100</option></select></label></div>
+      <div class="records-chart-wrap"><canvas id="records-progression-chart" aria-label="Personal best progression chart"></canvas><div id="records-chart-empty" class="records-chart-empty" hidden>Not enough records to show progression yet.</div></div>
+    
+  <div id="records-history-modal" class="records-modal records-history-modal" hidden>
+    <div class="records-modal-backdrop" data-history-close></div>
+    <section class="records-modal-card records-history-card" role="dialog" aria-modal="true" aria-labelledby="records-history-title">
+      <div class="records-modal-heading"><div><h3 id="records-history-title">Complete record history</h3><p id="records-history-count">Every personal-best milestone, newest first.</p></div><button type="button" data-history-close aria-label="Close">×</button></div>
+      <div class="records-history-table-wrap"><table class="records-history-table"><thead><tr><th>Event</th><th>Record</th><th>Date achieved</th><th>Time</th><th>Improvement</th></tr></thead><tbody id="records-history-body"></tbody></table></div>
+      <div class="records-modal-footer"><span>Showing all recorded PB improvements.</span><div><button type="button" class="records-secondary-button" data-history-close>Close</button></div></div>
+    </section>
+  </div>
+
+</section>
+
+    <section class="records-panel records-recent-panel">
+      <div class="records-panel-heading"><div><span class="records-panel-icon">ϟ</span><div><h3>Recent records</h3><p>Your latest personal bests.</p></div></div><button id="records-view-history" class="records-text-button" type="button">View history →</button></div>
+      <div id="records-recent-list" class="records-recent-list"></div>
+      <div id="records-history" class="records-history" hidden></div>
+    
+  <div id="records-history-modal" class="records-modal records-history-modal" hidden>
+    <div class="records-modal-backdrop" data-history-close></div>
+    <section class="records-modal-card records-history-card" role="dialog" aria-modal="true" aria-labelledby="records-history-title">
+      <div class="records-modal-heading"><div><h3 id="records-history-title">Complete record history</h3><p id="records-history-count">Every personal-best milestone, newest first.</p></div><button type="button" data-history-close aria-label="Close">×</button></div>
+      <div class="records-history-table-wrap"><table class="records-history-table"><thead><tr><th>Event</th><th>Record</th><th>Date achieved</th><th>Time</th><th>Improvement</th></tr></thead><tbody id="records-history-body"></tbody></table></div>
+      <div class="records-modal-footer"><span>Showing all recorded PB improvements.</span><div><button type="button" class="records-secondary-button" data-history-close>Close</button></div></div>
+    </section>
+  </div>
+
+</section>
+
+    <section class="records-panel records-showcase-panel">
+      <div class="records-panel-heading"><div><span class="records-panel-icon">☆</span><div><h3>Your profile showcase</h3><p>Choose three records for your Cubing Profile.</p></div></div></div>
+      <div id="records-showcase-list" class="records-showcase-list"></div>
+      <div class="records-showcase-actions">
+        <span id="records-showcase-count" class="records-selection-count">0 of 3 selected</span>
+        <button id="records-edit-showcase" class="records-edit-showcase records-edit-showcase-icon" type="button" aria-label="Edit showcase" title="Edit showcase">✎</button>
+      </div>
+    
+  <div id="records-history-modal" class="records-modal records-history-modal" hidden>
+    <div class="records-modal-backdrop" data-history-close></div>
+    <section class="records-modal-card records-history-card" role="dialog" aria-modal="true" aria-labelledby="records-history-title">
+      <div class="records-modal-heading"><div><h3 id="records-history-title">Complete record history</h3><p id="records-history-count">Every personal-best milestone, newest first.</p></div><button type="button" data-history-close aria-label="Close">×</button></div>
+      <div class="records-history-table-wrap"><table class="records-history-table"><thead><tr><th>Event</th><th>Record</th><th>Date achieved</th><th>Time</th><th>Improvement</th></tr></thead><tbody id="records-history-body"></tbody></table></div>
+      <div class="records-modal-footer"><span>Showing all recorded PB improvements.</span><div><button type="button" class="records-secondary-button" data-history-close>Close</button></div></div>
+    </section>
+  </div>
+
+</section>
+  </div>
+
+  <div id="records-modal" class="records-modal" hidden>
+    <div class="records-modal-backdrop" data-records-close></div>
+    <section class="records-modal-card" role="dialog" aria-modal="true" aria-labelledby="records-modal-title">
+      <div class="records-modal-heading"><div><h3 id="records-modal-title">Choose your profile records</h3><p>Select up to three personal bests to feature.</p></div><button type="button" data-records-close aria-label="Close">×</button></div>
+      <div id="records-modal-options" class="records-modal-options"></div>
+      <div class="records-modal-footer"><span id="records-modal-count">0 of 3 selected</span><div><button type="button" class="records-secondary-button" data-records-close>Cancel</button><button type="button" class="records-primary-button" id="records-save-showcase">Save selection</button></div></div>
+    
+  <div id="records-history-modal" class="records-modal records-history-modal" hidden>
+    <div class="records-modal-backdrop" data-history-close></div>
+    <section class="records-modal-card records-history-card" role="dialog" aria-modal="true" aria-labelledby="records-history-title">
+      <div class="records-modal-heading"><div><h3 id="records-history-title">Complete record history</h3><p id="records-history-count">Every personal-best milestone, newest first.</p></div><button type="button" data-history-close aria-label="Close">×</button></div>
+      <div class="records-history-table-wrap"><table class="records-history-table"><thead><tr><th>Event</th><th>Record</th><th>Date achieved</th><th>Time</th><th>Improvement</th></tr></thead><tbody id="records-history-body"></tbody></table></div>
+      <div class="records-modal-footer"><span>Showing all recorded PB improvements.</span><div><button type="button" class="records-secondary-button" data-history-close>Close</button></div></div>
+    </section>
+  </div>
+
+</section>
+  </div>
+
+  <div id="records-history-modal" class="records-modal records-history-modal" hidden>
+    <div class="records-modal-backdrop" data-history-close></div>
+    <section class="records-modal-card records-history-card" role="dialog" aria-modal="true" aria-labelledby="records-history-title">
+      <div class="records-modal-heading"><div><h3 id="records-history-title">Complete record history</h3><p id="records-history-count">Every personal-best milestone, newest first.</p></div><button type="button" data-history-close aria-label="Close">×</button></div>
+      <div class="records-history-table-wrap"><table class="records-history-table"><thead><tr><th>Event</th><th>Record</th><th>Date achieved</th><th>Time</th><th>Improvement</th></tr></thead><tbody id="records-history-body"></tbody></table></div>
+      <div class="records-modal-footer"><span>Showing all recorded PB improvements.</span><div><button type="button" class="records-secondary-button" data-history-close>Close</button></div></div>
+    </section>
+  </div>
+
+</section>

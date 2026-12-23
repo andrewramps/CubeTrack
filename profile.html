@@ -1,0 +1,49 @@
+<section id="cubing-profile-page" class="profile-page">
+  <div class="profile-banner">
+    <div class="profile-banner-art" aria-hidden="true">▦</div>
+    <div class="profile-identity">
+      <div class="profile-avatar-wrap"><div id="profile-avatar" class="profile-avatar">🧊</div></div>
+      <div class="profile-identity-copy">
+        <div class="profile-name-line"><h2 id="profile-username">Your Cuber Name</h2><span class="profile-member-mark">✦</span></div>
+        <p id="profile-tagline">Your cubing journey, your way.</p>
+        <div class="profile-meta"><span id="profile-since">CubeTrack member</span><span class="profile-meta-dot">•</span><span id="profile-level-label">CubeTrack profile</span></div>
+      </div>
+      <button id="profile-edit-button" class="profile-action-button" type="button">✎ <span>Edit Profile</span></button>
+    </div>
+    <div class="profile-stat-strip">
+      <div><span class="profile-stat-icon">▦</span><strong id="profile-total-solves">—</strong><small>Total solves</small></div>
+      <div><span class="profile-stat-icon">◷</span><strong id="profile-practice-time">—</strong><small>Practice time</small></div>
+      <div><span class="profile-stat-icon">🔥</span><strong id="profile-current-streak">—</strong><small>Current streak</small></div>
+      <div><span class="profile-stat-icon">🏆</span><strong id="profile-achievements-count">—</strong><small>Achievements</small></div>
+    </div>
+  </div>
+
+  <div class="profile-feature-row">
+    <section class="profile-panel profile-records-panel">
+      <div class="profile-panel-heading"><div><h3>✧ Selected Records</h3><p>Your three chosen personal records.</p></div><button id="profile-choose-records" class="profile-small-button" type="button">↔ Choose Records</button></div>
+      <div id="profile-selected-records" class="profile-selected-records"></div>
+    </section>
+    <section class="profile-panel profile-pins-panel">
+      <div class="profile-panel-heading"><div><h3>🏆 Pinned Achievements</h3><p>Your three favourite milestones.</p></div><button id="profile-manage-pins" class="profile-small-button" type="button">⌖ Manage Pins</button></div>
+      <div id="profile-pinned-achievements" class="profile-pinned-achievements"></div>
+    </section>
+  </div>
+
+  <section class="profile-panel profile-events-panel">
+    <div class="profile-panel-heading"><div><h3>◇ Event Collection</h3><p>Your personal records across your favourite events.</p></div><button id="profile-manage-events" class="profile-small-button" type="button">⚙ Manage Events</button></div>
+    <div id="profile-event-grid" class="profile-event-grid"></div>
+  </section>
+
+  <div class="profile-bottom-row">
+    <section class="profile-panel profile-bottom-card"><div class="profile-bottom-icon">⬡</div><div class="profile-bottom-copy"><h3>Cube Collection</h3><p>Your puzzles and collection.</p><strong id="profile-cube-count">—</strong><small id="profile-cube-value">Add cubes in My Cubes</small></div><button type="button" class="profile-arrow-button" data-profile-go="cubes" aria-label="Open My Cubes">›</button></section>
+    <section class="profile-panel profile-bottom-card"><div class="profile-bottom-icon">↗</div><div class="profile-bottom-copy"><h3>Your Cubing Journey</h3><p>A snapshot of your long-term progress.</p><div class="profile-journey-stats"><span><strong id="profile-days-active">—</strong><small>Days solving</small></span><span><strong id="profile-longest-streak">—</strong><small>Longest streak</small></span><span><strong id="profile-events-used">—</strong><small>Events explored</small></span></div></div></section>
+  </div>
+</section>
+
+<div id="profile-modal" class="profile-modal" hidden>
+  <div class="profile-modal-backdrop" data-profile-close></div>
+  <section class="profile-modal-card" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <button class="profile-modal-x" type="button" data-profile-close aria-label="Close">×</button>
+    <div id="profile-modal-content"></div>
+  </section>
+</div>
