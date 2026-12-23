@@ -406,6 +406,22 @@ if (settingsPageContainer) settingsPageContainer.hidden = pageId !== 'settings';
 
     pageTitle.textContent = pageTitles[pageId] || 'CubeTrack';
 
+    // Re-render achievements when the page is opened. The HTML fragment may be
+    // inserted after the first solve load, so initialise only once its elements exist.
+    if (pageId === 'achievements') {
+        try {
+            await loadAchievementsPage();
+            if (allSolves.length) setupAchievements(allSolves, currentUserId);
+            const achievementsContainer = document.getElementById('achievements-page-container');
+            if (achievementsContainer) achievementsContainer.hidden = false;
+            const achievementsMarkup = document.getElementById('achievements-page');
+            if (achievementsMarkup) achievementsMarkup.hidden = false;
+        } catch (error) {
+            console.error('Achievements loading error:', error);
+            dashboardMessage.textContent = 'Unable to load Achievements: ' + error.message;
+        }
+    }
+
     // Load Performance on demand, using the solve history already fetched from Supabase.
     if (pageId === 'performance') {
         try { await loadPerformancePage(); }
@@ -539,10 +555,8 @@ async function showDashboard(user) {
 
     setupNavigation(handleNavigation);
     await loadDashboardCubeCount();
+    await loadAchievementsPage();
 
-    // Initialise the core application and load solve history first.
-    // A failure to load the optional achievements page must not prevent
-    // the dashboard, timer, or solve history from initialising.
     try {
         await setupSessionManager(
             user.id,
@@ -558,14 +572,6 @@ async function showDashboard(user) {
 
         dashboardMessage.textContent =
             'Unable to load CubeTrack: ' + error.message;
-    }
-
-    // Load the achievements HTML after the core app is running.
-    // Keep this failure isolated so it cannot block solve-history loading.
-    try {
-        await loadAchievementsPage();
-    } catch (error) {
-        console.error('Achievements page loading error:', error);
     }
 }
 
