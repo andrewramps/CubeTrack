@@ -131,6 +131,53 @@ export function setupTimer() {
         '555bf': '5×5 BLD'
     };
 
+    function fallbackScramble(eventCode) {
+        // The cubing library normally generates random-state scrambles in a
+        // module worker. Some static hosts block that worker; these legal random
+        // move sequences keep the timer usable when the worker cannot start.
+        const pick = items => items[Math.floor(Math.random() * items.length)];
+        const suffix = () => pick(['', "'", '2']);
+        const cubeMoves = (faces, count, wideFaces = []) => {
+            const allFaces = [...faces, ...wideFaces];
+            const result = [];
+            let previous = '';
+            while (result.length < count) {
+                const face = pick(allFaces);
+                if (face === previous) continue;
+                result.push(face + suffix());
+                previous = face;
+            }
+            return result.join(' ');
+        };
+        if (['222','333','333bf','333oh','333fm'].includes(eventCode)) {
+            return cubeMoves(['U','D','L','R','F','B'], eventCode === '222' ? 11 : 20);
+        }
+        if (['444','555','666','777','444bf','555bf'].includes(eventCode)) {
+            const size = Number(eventCode[0]);
+            const wide = ['Rw','Lw','Uw','Dw','Fw','Bw'];
+            if (size >= 6) wide.push('3Rw','3Lw','3Uw','3Dw','3Fw','3Bw');
+            return cubeMoves(['U','D','L','R','F','B'], size === 4 ? 40 : size === 5 ? 60 : size === 6 ? 80 : 100, wide);
+        }
+        if (eventCode === 'pyram') {
+            const moves = [];
+            let previous = '';
+            while (moves.length < 11) { const m = pick(['U','L','R','B']); if (m !== previous) { moves.push(m + (Math.random() > 0.5 ? "'" : '')); previous = m; } }
+            return moves.concat(['u','l','r','b'].filter(() => Math.random() > 0.5).map(m => m + (Math.random() > 0.5 ? "'" : ''))).join(' ');
+        }
+        if (eventCode === 'skewb') return cubeMoves(['R','L','U','B'], 11, []);
+        if (eventCode === 'clock') {
+            const dials = ['UR','DR','DL','UL','U','R','D','L','ALL'];
+            return dials.map(d => `${d}${pick(['+','-'])}${1 + Math.floor(Math.random()*6)}`).join(' ') + ` y2 ${['U','R','D','L'].map(d => `${d}${pick(['+','-'])}${1 + Math.floor(Math.random()*6)}`).join(' ')}`;
+        }
+        if (eventCode === 'minx') {
+            return Array.from({length:11}, () => Array.from({length:10}, (_,i) => `${i%2===0?'R':'D'}${pick(['++','--'])} U`).join(' ')).join('\n');
+        }
+        if (eventCode === 'sq1') {
+            return Array.from({length:12}, () => `(${Math.floor(Math.random()*12)-5},${Math.floor(Math.random()*12)-5}) /`).join(' ');
+        }
+        return cubeMoves(['U','D','L','R','F','B'], 20);
+    }
+
     async function generateScramble(eventCode = currentScrambleEvent) {
         if (!scrambleDisplay || !eventCode) {
             if (scrambleDisplay) {
@@ -154,19 +201,23 @@ export function setupTimer() {
         }
 
         try {
-            const scramble = await randomScrambleForEvent(eventCode);
+            let scrambleText;
+            try {
+                const scramble = await randomScrambleForEvent(eventCode);
+                scrambleText = scramble.toString();
+            } catch (workerError) {
+                console.warn('Official scramble worker unavailable; using random-move fallback:', workerError);
+                scrambleText = fallbackScramble(eventCode);
+            }
 
             // Ignore an older request if the event has changed.
             if (requestId !== scrambleRequestId) return;
-
-            scrambleDisplay.textContent = scramble.toString();
+            scrambleDisplay.textContent = scrambleText;
 
         } catch (error) {
             console.error('Scramble generation error:', error);
-
             if (requestId === scrambleRequestId) {
-                scrambleDisplay.textContent =
-                    'Unable to generate scramble. Try again.';
+                scrambleDisplay.textContent = 'Unable to generate scramble. Try again.';
             }
         } finally {
             if (requestId === scrambleRequestId && newScrambleButton) {
@@ -177,6 +228,10 @@ export function setupTimer() {
 
     newScrambleButton?.addEventListener('click', () => {
         generateScramble();
+    });
+
+    activeEventSelect?.addEventListener('change', () => {
+        if (activeEventSelect.value) generateScramble(activeEventSelect.value);
     });
 
     // Receive the active event from the session manager.
