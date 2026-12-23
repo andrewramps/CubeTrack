@@ -123,7 +123,7 @@ async function loadProfilePage() {
     if (profilePageLoading) return profilePageLoading;
     profilePageLoading = (async () => {
         const container = getElement('profile-page-container');
-        const response = await fetch('/pages/profile.html');
+        const response = await fetch(`${import.meta.env.BASE_URL}pages/profile.html`);
         if (!response.ok) throw new Error('Unable to load profile.html');
         container.innerHTML = await response.text();
         await import('./css/pages/profile.css');
@@ -139,7 +139,7 @@ async function loadRecordsPage() {
     recordsPageLoading = (async () => {
         const container = getElement('records-page-container');
         if (!recordsPageLoaded) {
-            const response = await fetch('/pages/records.html');
+            const response = await fetch(`${import.meta.env.BASE_URL}pages/records.html`);
             if (!response.ok) throw new Error('Unable to load records.html');
             container.innerHTML = await response.text();
             await import('./css/pages/records.css');
@@ -157,7 +157,7 @@ async function loadPerformancePage() {
     performancePageLoading = (async () => {
         const container = getElement('performance-page-container');
         if (!performancePageLoaded) {
-            const response = await fetch('/pages/performance.html');
+            const response = await fetch(`${import.meta.env.BASE_URL}pages/performance.html`);
             if (!response.ok) throw new Error('Unable to load performance.html');
             container.innerHTML = await response.text();
             await import('./css/pages/performance.css');
@@ -176,7 +176,7 @@ async function loadSettingsPage() {
     settingsPageLoading = (async () => {
         const container = getElement('settings-page-container');
         if (!settingsPageLoaded) {
-            const response = await fetch('/pages/settings.html');
+            const response = await fetch(`${import.meta.env.BASE_URL}pages/settings.html`);
             if (!response.ok) throw new Error('Unable to load settings.html');
             container.innerHTML = await response.text();
             await import('./css/pages/settings.css');
@@ -193,7 +193,7 @@ async function loadSettingsPage() {
 async function loadAchievementsPage() {
     if (achievementsPageLoaded) return;
 
-    const response = await fetch('/pages/achievements.html');
+    const response = await fetch(`${import.meta.env.BASE_URL}pages/achievements.html`);
 
     if (!response.ok) {
         throw new Error('Unable to load achievements.html');
@@ -316,7 +316,7 @@ async function loadCubesPage() {
 
         // Load the HTML fragment.
 if (!document.getElementById('cubes-page')) {
-    const response = await fetch('/pages/cubes.html');
+    const response = await fetch(`${import.meta.env.BASE_URL}pages/cubes.html`);
 
     if (!response.ok) {
         throw new Error(
