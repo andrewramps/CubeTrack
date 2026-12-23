@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig(({ command }) => ({
-  // Use the repository subpath for production GitHub Pages,
-  // but keep the normal root path for local development.
-  base: command === 'build' ? '/CubeTrack/' : '/',
-}));
+// Use the repository subpath only in GitHub Actions; local development stays at /.
+const isGitHubPages = process.env.GITHUB_ACTIONS === 'true';
+
+export default defineConfig({
+  base: isGitHubPages ? '/CubeTrack/' : '/',
+});
