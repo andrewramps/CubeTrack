@@ -1,1 +1,230 @@
 
+<section id="cubes-page" class="cubes-page" hidden>
+
+    <!-- PAGE HEADER -->
+    <div class="cubes-header">
+        <div>
+            <h2>My Cube Collection</h2>
+            <p>Manage your collection and keep track of your puzzles.</p>
+        </div>
+
+        <button id="add-cube-button" class="primary-button" type="button">
+            + Add a cube
+        </button>
+    </div>
+
+    <!-- COLLECTION SUMMARY -->
+<div class="cubes-overview">
+
+    <div class="cube-stat-card">
+        <span>Total cubes</span>
+        <strong id="cube-count">0</strong>
+    </div>
+
+    <div class="cube-stat-card">
+        <span>Brands</span>
+        <strong id="cube-brand-count">0</strong>
+    </div>
+
+    <div class="cube-stat-card">
+        <span>Events covered</span>
+        <strong id="cube-event-count">0</strong>
+    </div>
+
+    <div class="cube-stat-card">
+        <span>Total collection value</span>
+        <strong id="cube-total-value">£0.00</strong>
+    </div>
+
+</div>
+
+    <!-- COLLECTION CONTROLS -->
+    <section class="cubes-collection">
+
+        <div class="cubes-collection-header">
+            <div>
+                <h3>Your collection</h3>
+                <p id="cubes-results-count">0 cubes</p>
+            </div>
+
+            <div class="cubes-filters">
+
+                <input
+                    type="search"
+                    id="cube-search"
+                    placeholder="Search your cubes..."
+                    aria-label="Search cubes"
+                >
+
+                <select id="cube-event-filter" aria-label="Filter by event">
+                    <option value="all">All events</option>
+                    <option value="222">2×2</option>
+                    <option value="333">3×3</option>
+                    <option value="444">4×4</option>
+                    <option value="555">5×5</option>
+                    <option value="666">6×6</option>
+                    <option value="777">7×7</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <select id="cube-sort" aria-label="Sort cubes">
+                    <option value="name">Name</option>
+                    <option value="brand">Brand</option>
+                    <option value="event">Event</option>
+                    <option value="newest">Recently added</option>
+                </select>
+
+            </div>
+        </div>
+
+        <!-- CUBE GRID -->
+        <div id="cube-grid" class="cube-grid">
+
+            <div class="cube-empty-state">
+                <h3>Your collection is empty</h3>
+                <p>Add your first cube to start building your collection.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ADD / EDIT CUBE POPUP -->
+    <div id="cube-form-popup" class="cube-form-popup" hidden>
+
+        <div class="cube-form-panel">
+
+            <div class="cube-form-header">
+                <div>
+                    <h3 id="cube-form-title">Add a cube</h3>
+                    <p>Enter the details of your puzzle.</p>
+                </div>
+
+                <button
+                    id="close-cube-form"
+                    type="button"
+                    aria-label="Close form">
+                    ×
+                </button>
+            </div>
+
+            <form id="cube-form">
+
+                <input type="hidden" id="cube-id">
+
+                <label>
+                    Cube name
+                    <input
+                        type="text"
+                        id="cube-name"
+                        placeholder="e.g. AoSu V7"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Brand
+                    <input
+                        type="text"
+                        id="cube-brand"
+                        placeholder="e.g. MoYu"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Model
+                    <input
+                        type="text"
+                        id="cube-model"
+                        placeholder="e.g. AoSu V7 Triple Track"
+                    >
+                </label>
+
+
+<label class="cube-image-upload-field">
+    Product image
+    <span class="cube-upload-description">
+        Upload a product photograph from your computer.
+    </span>
+
+    <input
+        type="file"
+        id="cube-image"
+        accept="image/png,image/jpeg,image/webp"
+    >
+
+    <span class="cube-upload-hint">
+        JPG, PNG or WebP
+    </span>
+</label>
+
+<div id="cube-image-preview" class="cube-image-preview" hidden>
+    <img id="cube-preview-img" src="" alt="Cube image preview">
+    <button type="button" id="remove-cube-image">
+        Remove image
+    </button>
+</div>
+
+
+
+
+<label>
+    Event
+    <select id="cube-event" required>
+        <option value="">Choose an event</option>
+    </select>
+</label>
+
+<label id="custom-event-field" hidden>
+    Custom event name
+    <input
+        type="text"
+        id="custom-event-name"
+        placeholder="e.g. 3×3 Team Blind"
+    >
+</label>
+
+
+                <label>
+                    Date purchased
+                    <input type="date" id="cube-purchase-date">
+                </label>
+
+                <label>
+                    Price (£)
+                    <input
+                        type="number"
+                        id="cube-price"
+                        min="0"
+                        step="0.01"
+                        placeholder="e.g. 24.99"
+                    >
+                </label>
+
+                <label>
+                    Notes
+                    <textarea
+                        id="cube-notes"
+                        placeholder="Magnets, coating, setup, customisations..."
+                        rows="3"
+                    ></textarea>
+                </label>
+
+                <div class="cube-form-actions">
+                    <button id="cancel-cube-form" type="button">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-button">
+                        Save cube
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
