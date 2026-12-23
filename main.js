@@ -539,8 +539,10 @@ async function showDashboard(user) {
 
     setupNavigation(handleNavigation);
     await loadDashboardCubeCount();
-    await loadAchievementsPage();
 
+    // Initialise the core application and load solve history first.
+    // A failure to load the optional achievements page must not prevent
+    // the dashboard, timer, or solve history from initialising.
     try {
         await setupSessionManager(
             user.id,
@@ -556,6 +558,14 @@ async function showDashboard(user) {
 
         dashboardMessage.textContent =
             'Unable to load CubeTrack: ' + error.message;
+    }
+
+    // Load the achievements HTML after the core app is running.
+    // Keep this failure isolated so it cannot block solve-history loading.
+    try {
+        await loadAchievementsPage();
+    } catch (error) {
+        console.error('Achievements page loading error:', error);
     }
 }
 
