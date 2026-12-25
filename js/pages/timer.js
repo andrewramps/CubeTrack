@@ -131,52 +131,18 @@ export function setupTimer() {
         '555bf': '5×5 BLD'
     };
 
-    function fallbackScramble(eventCode) {
-        // The cubing library normally generates random-state scrambles in a
-        // module worker. Some static hosts block that worker; these legal random
-        // move sequences keep the timer usable when the worker cannot start.
-        const pick = items => items[Math.floor(Math.random() * items.length)];
-        const suffix = () => pick(['', "'", '2']);
-        const cubeMoves = (faces, count, wideFaces = []) => {
-            const allFaces = [...faces, ...wideFaces];
-            const result = [];
-            let previous = '';
-            while (result.length < count) {
-                const face = pick(allFaces);
-                if (face === previous) continue;
-                result.push(face + suffix());
-                previous = face;
-            }
-            return result.join(' ');
-        };
-        if (['222','333','333bf','333oh','333fm'].includes(eventCode)) {
-            return cubeMoves(['U','D','L','R','F','B'], eventCode === '222' ? 11 : 20);
-        }
-        if (['444','555','666','777','444bf','555bf'].includes(eventCode)) {
-            const size = Number(eventCode[0]);
-            const wide = ['Rw','Lw','Uw','Dw','Fw','Bw'];
-            if (size >= 6) wide.push('3Rw','3Lw','3Uw','3Dw','3Fw','3Bw');
-            return cubeMoves(['U','D','L','R','F','B'], size === 4 ? 40 : size === 5 ? 60 : size === 6 ? 80 : 100, wide);
-        }
-        if (eventCode === 'pyram') {
-            const moves = [];
-            let previous = '';
-            while (moves.length < 11) { const m = pick(['U','L','R','B']); if (m !== previous) { moves.push(m + (Math.random() > 0.5 ? "'" : '')); previous = m; } }
-            return moves.concat(['u','l','r','b'].filter(() => Math.random() > 0.5).map(m => m + (Math.random() > 0.5 ? "'" : ''))).join(' ');
-        }
-        if (eventCode === 'skewb') return cubeMoves(['R','L','U','B'], 11, []);
-        if (eventCode === 'clock') {
-            const dials = ['UR','DR','DL','UL','U','R','D','L','ALL'];
-            return dials.map(d => `${d}${pick(['+','-'])}${1 + Math.floor(Math.random()*6)}`).join(' ') + ` y2 ${['U','R','D','L'].map(d => `${d}${pick(['+','-'])}${1 + Math.floor(Math.random()*6)}`).join(' ')}`;
-        }
-        if (eventCode === 'minx') {
-            return Array.from({length:11}, () => Array.from({length:10}, (_,i) => `${i%2===0?'R':'D'}${pick(['++','--'])} U`).join(' ')).join('\n');
-        }
-        if (eventCode === 'sq1') {
-            return Array.from({length:12}, () => `(${Math.floor(Math.random()*12)-5},${Math.floor(Math.random()*12)-5}) /`).join(' ');
-        }
-        return cubeMoves(['U','D','L','R','F','B'], 20);
-    }
+    // ==========================================
+    // OFFICIAL STATE-AWARE SCRAMBLE GENERATION
+    // ==========================================
+
+    // These are the event IDs supported by the cubing.js scramble library.
+    // Do not substitute homemade random-move sequences if generation fails.
+    const supportedScrambleEvents = new Set([
+        '222', '333', '444', '555', '666', '777',
+        '333oh', '333bf', '444bf', '555bf', '333mbf', '333fm',
+        'clock', 'minx', 'pyram', 'skewb', 'sq1',
+        'fto', 'master_tetraminx'
+    ]);
 
     async function generateScramble(eventCode = currentScrambleEvent) {
         if (!scrambleDisplay || !eventCode) {
@@ -187,7 +153,6 @@ export function setupTimer() {
         }
 
         const requestId = ++scrambleRequestId;
-
         currentScrambleEvent = eventCode;
 
         if (scrambleEventLabel) {
@@ -195,29 +160,30 @@ export function setupTimer() {
         }
 
         scrambleDisplay.textContent = 'Generating scramble...';
-
-        if (newScrambleButton) {
-            newScrambleButton.disabled = true;
-        }
+        if (newScrambleButton) newScrambleButton.disabled = true;
 
         try {
-            let scrambleText;
-            try {
-                const scramble = await randomScrambleForEvent(eventCode);
-                scrambleText = scramble.toString();
-            } catch (workerError) {
-                console.warn('Official scramble worker unavailable; using random-move fallback:', workerError);
-                scrambleText = fallbackScramble(eventCode);
+            if (!supportedScrambleEvents.has(eventCode)) {
+                throw new Error(`No official scramble generator configured for event: ${eventCode}`);
             }
 
-            // Ignore an older request if the event has changed.
+            // randomScrambleForEvent delegates to the puzzle-specific generator.
+            // Never fall back to random notation or arbitrary move sequences.
+            const scramble = await randomScrambleForEvent(eventCode);
             if (requestId !== scrambleRequestId) return;
-            scrambleDisplay.textContent = scrambleText;
 
+            const scrambleText = scramble.toString().trim();
+            if (!scrambleText) {
+                throw new Error('The official scramble generator returned an empty scramble.');
+            }
+
+            scrambleDisplay.textContent = scrambleText;
+            console.info(`Official ${eventCode} scramble generated.`);
         } catch (error) {
-            console.error('Scramble generation error:', error);
+            console.error(`Scramble generation failed for ${eventCode}:`, error);
             if (requestId === scrambleRequestId) {
-                scrambleDisplay.textContent = 'Unable to generate scramble. Try again.';
+                scrambleDisplay.textContent =
+                    'Unable to generate an official scramble. Please try again.';
             }
         } finally {
             if (requestId === scrambleRequestId && newScrambleButton) {
@@ -532,7 +498,8 @@ function updateSettingsFromControls() {
         elapsedTime = 0;
         clearTimerClasses();
         document.body.classList.add('timer-running');
-        display.textContent = '0.0';
+
+                display.textContent = '0.0';
         updateButtonStates();
         if (settings.timerSounds) playTone(850, 55);
         updateRunningTimer();
@@ -542,7 +509,7 @@ function updateSettingsFromControls() {
         if (timerState !== 'inspecting') return;
         const elapsed = performance.now() - inspectionStartedAt;
         const duration = settings.inspectionSeconds * 1000;
-display.textContent = Math.floor(elapsed / 1000).toString();
+        display.textContent = Math.floor(elapsed / 1000).toString();
         if (elapsed >= 8000 && !document.body.classList.contains('inspection-warning-8')) {
             document.body.classList.add('inspection-warning-8');
             if (settings.inspectionSounds) playTone(650, 65);
@@ -551,7 +518,7 @@ display.textContent = Math.floor(elapsed / 1000).toString();
             document.body.classList.add('inspection-warning-12');
             if (settings.inspectionSounds) playTone(520, 90);
         }
-        
+
         animationFrame = requestAnimationFrame(updateInspection);
     }
 
@@ -572,17 +539,17 @@ display.textContent = Math.floor(elapsed / 1000).toString();
         renderDisplay();
         if (settings.timerSounds) playTone(520, 90);
         const solveData = { timeMs: elapsedTime, penalty, solvedAt: new Date().toISOString() };
-savePromise = saveTimerSolve(solveData).then(solve => {
-    savedSolve = solve;
-    showPersonalBestBanner(solve.personalBests, solve);
-    window.dispatchEvent(new CustomEvent('cubetrack-solve-saved'));
+        savePromise = saveTimerSolve(solveData).then(solve => {
+            savedSolve = solve;
+            showPersonalBestBanner(solve.personalBests, solve);
+            window.dispatchEvent(new CustomEvent('cubetrack-solve-saved'));
 
-    // Prepare the next scramble after the solve has saved.
-    generateScramble();
+            // Prepare the next scramble after the solve has saved.
+            generateScramble();
 
-    return solve;
-})
-        
+            return solve;
+        })
+
         .catch(error => {
             console.error('Could not save solve:', error);
             alert(`Couldn't save your solve: ${error.message}`);
@@ -590,162 +557,162 @@ savePromise = saveTimerSolve(solveData).then(solve => {
         });
     }
 
- function startFromInput() {
-    if (timerState === 'running') {
-        stopSolve();
-        return;
-    }
-
-    if (timerState === 'inspecting') {
-        if (settings.solveStartMode === 'tap') {
-            startSolve();
+    function startFromInput() {
+        if (timerState === 'running') {
+            stopSolve();
+            return;
         }
-        return;
-    }
 
-    if (timerState === 'stopped') {
-        timerState = 'idle';
-        inspectionStartedAt = null;
-    }
-
-    if (timerState !== 'idle') return;
-
-    if (settings.inspectionSeconds > 0) {
-        if (settings.inspectionStartMode === 'tap') {
-            beginInspection();
+        if (timerState === 'inspecting') {
+            if (settings.solveStartMode === 'tap') {
+                startSolve();
+            }
+            return;
         }
-    } else if (settings.solveStartMode === 'tap') {
-        startSolve();
-    }
-}
 
+        if (timerState === 'stopped') {
+            timerState = 'idle';
+            inspectionStartedAt = null;
+        }
 
-function pressSpace() {
-    if (spaceDown) return;
+        if (timerState !== 'idle') return;
 
-    spaceDown = true;
-
-    // Stop a running solve immediately.
-    if (timerState === 'running') {
-        stopSolve();
-        return;
-    }
-
-    // Reset after a completed solve.
-    if (timerState === 'stopped') {
-        timerState = 'idle';
-        inspectionStartedAt = null;
-    }
-
-    // Starting from idle.
-    if (timerState === 'idle') {
-
-        // Inspection is enabled.
         if (settings.inspectionSeconds > 0) {
-
             if (settings.inspectionStartMode === 'tap') {
                 beginInspection();
-                return;
+            }
+        } else if (settings.solveStartMode === 'tap') {
+            startSolve();
+        }
+    }
+
+
+    function pressSpace() {
+        if (spaceDown) return;
+
+        spaceDown = true;
+
+        // Stop a running solve immediately.
+        if (timerState === 'running') {
+            stopSolve();
+            return;
+        }
+
+        // Reset after a completed solve.
+        if (timerState === 'stopped') {
+            timerState = 'idle';
+            inspectionStartedAt = null;
+        }
+
+        // Starting from idle.
+        if (timerState === 'idle') {
+
+            // Inspection is enabled.
+            if (settings.inspectionSeconds > 0) {
+
+                if (settings.inspectionStartMode === 'tap') {
+                    beginInspection();
+                    return;
+                }
+
+                // Hold required to begin inspection.
+                timerState = 'arming-inspection';
+
+            } else {
+
+                if (settings.solveStartMode === 'tap') {
+                    startSolve();
+                    return;
+                }
+
+                timerState = 'arming-solve';
             }
 
-            // Hold required to begin inspection.
-            timerState = 'arming-inspection';
+            holdStartedAt = performance.now();
 
-        } else {
+            document.body.classList.add('timer-ready');
+            updateButtonStates();
+
+            return;
+        }
+
+        // Starting a solve from inspection.
+        if (timerState === 'inspecting') {
 
             if (settings.solveStartMode === 'tap') {
                 startSolve();
                 return;
             }
 
-            timerState = 'arming-solve';
+            // IMPORTANT:
+            // Keep timerState as inspecting.
+            // This allows the inspection clock to continue running.
+            holdStartedAt = performance.now();
+
+            document.body.classList.add('timer-ready');
+            updateButtonStates();
+
+            return;
         }
-
-        holdStartedAt = performance.now();
-
-        document.body.classList.add('timer-ready');
-        updateButtonStates();
-
-        return;
     }
 
-    // Starting a solve from inspection.
-    if (timerState === 'inspecting') {
 
-        if (settings.solveStartMode === 'tap') {
-            startSolve();
+    function releaseSpace() {
+        if (!spaceDown) return;
+
+        spaceDown = false;
+
+        if (holdStartedAt === null) return;
+
+        const held = performance.now() - holdStartedAt;
+
+        const previousState = timerState;
+
+        holdStartedAt = null;
+
+        document.body.classList.remove('timer-ready');
+
+        // Holding to begin inspection.
+        if (previousState === 'arming-inspection') {
+
+            if (held >= settings.holdMilliseconds) {
+                beginInspection();
+            } else {
+                timerState = 'idle';
+                updateButtonStates();
+            }
+
             return;
         }
 
-        // IMPORTANT:
-        // Keep timerState as inspecting.
-        // This allows the inspection clock to continue running.
-        holdStartedAt = performance.now();
+        // Holding to start solving with inspection disabled.
+        if (previousState === 'arming-solve') {
 
-        document.body.classList.add('timer-ready');
+            if (held >= settings.holdMilliseconds) {
+                startSolve();
+            } else {
+                timerState = 'idle';
+                updateButtonStates();
+            }
+
+            return;
+        }
+
+        // Holding to start solving during inspection.
+        if (previousState === 'inspecting') {
+
+            if (held >= settings.holdMilliseconds) {
+                startSolve();
+            } else {
+                // Inspection has continued running throughout the hold.
+                updateButtonStates();
+            }
+
+            return;
+        }
+
         updateButtonStates();
-
-        return;
     }
-}
-
-
-function releaseSpace() {
-    if (!spaceDown) return;
-
-    spaceDown = false;
-
-    if (holdStartedAt === null) return;
-
-    const held = performance.now() - holdStartedAt;
-
-    const previousState = timerState;
-
-    holdStartedAt = null;
-
-    document.body.classList.remove('timer-ready');
-
-    // Holding to begin inspection.
-    if (previousState === 'arming-inspection') {
-
-        if (held >= settings.holdMilliseconds) {
-            beginInspection();
-        } else {
-            timerState = 'idle';
-            updateButtonStates();
-        }
-
-        return;
-    }
-
-    // Holding to start solving with inspection disabled.
-    if (previousState === 'arming-solve') {
-
-        if (held >= settings.holdMilliseconds) {
-            startSolve();
-        } else {
-            timerState = 'idle';
-            updateButtonStates();
-        }
-
-        return;
-    }
-
-    // Holding to start solving during inspection.
-    if (previousState === 'inspecting') {
-
-        if (held >= settings.holdMilliseconds) {
-            startSolve();
-        } else {
-            // Inspection has continued running throughout the hold.
-            updateButtonStates();
-        }
-
-        return;
-    }
-
-    updateButtonStates();
-}
 
     function persistPenaltyChange() {
         const selectedPenalty = penalty;
@@ -768,6 +735,7 @@ function releaseSpace() {
         renderDisplay();
         persistPenaltyChange();
     }
+
     function applyDNF() {
         if (timerState !== 'stopped') return;
         penalty = penalty === 'DNF' ? 'none' : 'DNF';
@@ -776,103 +744,124 @@ function releaseSpace() {
     }
 
     // Mouse and touchscreen hold support.
-startButton.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'mouse' && event.button !== 0) {
-        return;
-    }
+    startButton.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'mouse' && event.button !== 0) {
+            return;
+        }
 
-    event.preventDefault();
+        event.preventDefault();
 
-    startButton.setPointerCapture(event.pointerId);
+        startButton.setPointerCapture(event.pointerId);
 
-    pressSpace();
-});
+        pressSpace();
+    });
 
-startButton.addEventListener('pointerup', () => {
-    releaseSpace();
-});
+    startButton.addEventListener('pointerup', () => {
+        releaseSpace();
+    });
 
-startButton.addEventListener('pointercancel', () => {
-    releaseSpace();
-});
+    startButton.addEventListener('pointercancel', () => {
+        releaseSpace();
+    });
 
-// Keyboard activation of the on-screen button.
-startButton.addEventListener('click', event => {
-    if (event.detail === 0) {
-        startFromInput();
-    }
-});
+    // Keyboard activation of the on-screen button.
+    startButton.addEventListener('click', event => {
+        if (event.detail === 0) {
+            startFromInput();
+        }
+    });
+
     plusTwoButton.addEventListener('click', applyPlusTwo);
     dnfButton.addEventListener('click', applyDNF);
 
 
-document.addEventListener('keydown', event => {
-    const active = document.activeElement;
+    document.addEventListener('keydown', event => {
+        const active = document.activeElement;
 
-    if (
-        active &&
-        (
-            ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) ||
-            active.isContentEditable
-        )
-    ) return;
+        if (
+            active &&
+            (
+                ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) ||
+                active.isContentEditable
+            )
+        ) return;
 
-    if (event.repeat) return;
+        if (event.repeat) return;
 
-    const key = typeof event.key === 'string'
-        ? event.key.toLowerCase()
-        : '';
+        const key = typeof event.key === 'string'
+            ? event.key.toLowerCase()
+            : '';
 
-    const isStart = settings.startKey === 'Space'
-        ? event.code === 'Space'
-        : key === settings.startKey;
+        const isStart = settings.startKey === 'Space'
+            ? event.code === 'Space'
+            : key === settings.startKey;
 
-    if (isStart) {
-        event.preventDefault();
-        pressSpace();
-        return;
-    }
+        if (isStart) {
+            event.preventDefault();
+            pressSpace();
+            return;
+        }
 
-    if (
-        event.key === settings.plusTwoKey ||
-        (settings.plusTwoKey === '+' && event.key === '=')
-    ) {
-        applyPlusTwo();
-        return;
-    }
+        if (
+            event.key === settings.plusTwoKey ||
+            (settings.plusTwoKey === '+' && event.key === '=')
+        ) {
+            applyPlusTwo();
+            return;
+        }
 
-    if (key && key === settings.dnfKey) {
-        applyDNF();
-    }
-});
+        if (key && key === settings.dnfKey) {
+            applyDNF();
+        }
+    });
 
-document.addEventListener('keyup', event => {
-    const key = typeof event.key === 'string'
-        ? event.key.toLowerCase()
-        : '';
+    document.addEventListener('keyup', event => {
+        const key = typeof event.key === 'string'
+            ? event.key.toLowerCase()
+            : '';
 
-    if (
-        event.code === 'Space' ||
-        (settings.startKey !== 'Space' && key === settings.startKey)
-    ) {
-        releaseSpace();
-    }
-});
+        if (
+            event.code === 'Space' ||
+            (settings.startKey !== 'Space' && key === settings.startKey)
+        ) {
+            releaseSpace();
+        }
+    });
 
-    window.addEventListener('blur', () => { if (spaceDown) releaseSpace(); });
+    window.addEventListener('blur', () => {
+        if (spaceDown) releaseSpace();
+    });
 
     Object.values(settingsControls).forEach(control => {
         control?.addEventListener('change', updateSettingsFromControls);
     });
+
     settingsControls.startKey?.addEventListener('change', () => {
         settingsControls.startKey.value = settingsControls.startKey.value.trim().toUpperCase();
         updateSettingsFromControls();
     });
 
-    $('close-timer-settings')?.addEventListener('click', () => { if (settingsPopup) settingsPopup.hidden = true; });
-    $('close-timer-settings-footer')?.addEventListener('click', () => { if (settingsPopup) settingsPopup.hidden = true; });
-    settingsPopup?.addEventListener('click', event => { if (event.target === settingsPopup) settingsPopup.hidden = true; });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && settingsPopup && !settingsPopup.hidden) settingsPopup.hidden = true; if (event.key === 'Escape' && scrambleSettingsPopup && !scrambleSettingsPopup.hidden) scrambleSettingsPopup.hidden = true; });
+    $('close-timer-settings')?.addEventListener('click', () => {
+        if (settingsPopup) settingsPopup.hidden = true;
+    });
+
+    $('close-timer-settings-footer')?.addEventListener('click', () => {
+        if (settingsPopup) settingsPopup.hidden = true;
+    });
+
+    settingsPopup?.addEventListener('click', event => {
+        if (event.target === settingsPopup) settingsPopup.hidden = true;
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && settingsPopup && !settingsPopup.hidden) {
+            settingsPopup.hidden = true;
+        }
+
+        if (event.key === 'Escape' && scrambleSettingsPopup && !scrambleSettingsPopup.hidden) {
+            scrambleSettingsPopup.hidden = true;
+        }
+    });
 
     syncSettingsControls();
     syncScrambleSettingsControls();
