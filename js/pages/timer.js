@@ -1,4 +1,4 @@
-import { randomScrambleForEvent } from 'cubing/scramble';
+import { randomScrambleForEvent } from 'https://cdn.cubing.net/v0/js/cubing/scramble';
 
 import {
     saveTimerSolve,
